@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice INV-2024-001 | MAISON Luxury Fashion</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        'luxury-black': '#1a1a1a',
+                        'luxury-gray': '#f4f4f4',
+                        'gold-accent': '#D4AF37',
+                        'status-success': '#059669',
+                        'status-pending': '#D97706',
+                        'status-rejected': '#DC2626',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fff; }
+        ::-webkit-scrollbar-thumb { background: #1a1a1a; }
+        
+        /* Mobile Menu Transition */
+        #mobile-menu {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .menu-item {
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.3s ease;
+        }
+        
+        #mobile-menu.active .menu-item {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        #mobile-menu.active .menu-item:nth-child(1) { transition-delay: 0.1s; }
+        #mobile-menu.active .menu-item:nth-child(2) { transition-delay: 0.15s; }
+        #mobile-menu.active .menu-item:nth-child(3) { transition-delay: 0.2s; }
+        #mobile-menu.active .menu-item:nth-child(4) { transition-delay: 0.25s; }
+        #mobile-menu.active .menu-item:nth-child(5) { transition-delay: 0.3s; }
+
+        /* Status Badge Styling */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 16px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        
+        .status-completed {
+            background-color: #D1FAE5;
+            color: #059669;
+        }
+        
+        .status-pending {
+            background-color: #FEF3C7;
+            color: #D97706;
+        }
+        
+        .status-rejected {
+            background-color: #FEE2E2;
+            color: #DC2626;
+        }
+
+        /* Invoice Paper Effect */
+        .invoice-paper {
+            background: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Print Styles */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            body {
+                background: white !important;
+            }
+            .invoice-paper {
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .invoice-container {
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
+            a {
+                text-decoration: none !important;
+                color: #1a1a1a !important;
+            }
+        }
+
+        /* Action Button Hover */
+        .action-btn {
+            transition: all 0.2s;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="font-sans text-luxury-black antialiased bg-luxury-gray">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-luxury-black hover:text-gray-600 p-2" aria-label="Open menu">
+                        <i class="ph ph-list text-2xl"></i>
+                    </button>
+                </div>
+                <div class="flex-shrink-0 flex items-center justify-center w-full md:w-auto absolute md:relative left-0 right-0 pointer-events-none md:pointer-events-auto">
+                    <a href="index.html" class="font-serif text-3xl tracking-widest uppercase font-semibold pointer-events-auto">Maison</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <div class="flex space-x-8 text-xs font-bold tracking-widest uppercase">
+                        <a href="index.html" class="hover:text-gray-500 transition-colors">Home</a>
+                        <a href="shop.html" class="hover:text-gray-500 transition-colors">Shop</a>
+                        <a href="#" class="hover:text-gray-500 transition-colors">Collections</a>
+                        <a href="#" class="hover:text-gray-500 transition-colors">Editorial</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <button class="text-luxury-black hover:text-gray-600">
+                        <i class="ph ph-magnifying-glass text-xl"></i>
+                    </button>
+                    <button class="text-luxury-black hover:text-gray-600 hidden sm:block">
+                        <i class="ph ph-user text-xl"></i>
+                    </button>
+                    <button class="text-luxury-black hover:text-gray-600 relative">
+                        <i class="ph ph-shopping-bag text-xl"></i>
+                        <span class="absolute -top-1 -right-2 bg-luxury-black text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden"></div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="fixed inset-y-0 left-0 w-80 bg-white z-50 transform -translate-x-full md:hidden flex flex-col">
+            <div class="flex justify-between items-center p-6 border-b border-gray-100">
+                <span class="font-serif text-2xl tracking-widest uppercase">Maison</span>
+                <button id="close-menu-btn" class="text-luxury-black hover:text-gray-600 p-2" aria-label="Close menu">
+                    <i class="ph ph-x text-2xl"></i>
+                </button>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto py-8">
+                <nav class="flex flex-col space-y-2 px-6">
+                    <a href="index.html" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Home</a>
+                    <a href="shop.html" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Shop</a>
+                    <a href="#" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Collections</a>
+                    <a href="#" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Editorial</a>
+                    <a href="#" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Account</a>
+                </nav>
+            </div>
+            
+            <div class="p-6 border-t border-gray-100">
+                <div class="flex items-center space-x-4 mb-4">
+                    <button class="text-luxury-black hover:text-gray-600 transition">
+                        <i class="ph ph-magnifying-glass text-xl"></i>
+                    </button>
+                    <button class="text-luxury-black hover:text-gray-600 transition">
+                        <i class="ph ph-user text-xl"></i>
+                    </button>
+                    <button class="text-luxury-black hover:text-gray-600 transition relative">
+                        <i class="ph ph-shopping-bag text-xl"></i>
+                        <span class="absolute -top-1 -right-2 bg-luxury-black text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+                <p class="text-xs text-gray-400">© 2024 Maison Fashion House</p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- INVOICE MAIN SECTION -->
+    <section class="pt-32 pb-16">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 invoice-container">
+            
+            <!-- Action Bar -->
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 no-print">
+                <a href="invoices.html" class="inline-flex items-center text-sm font-bold tracking-widest uppercase text-gray-500 hover:text-luxury-black transition-colors">
+                    <i class="ph ph-arrow-left mr-2"></i>
+                    Back to Invoices
+                </a>
+                <div class="flex items-center space-x-3">
+                    <button onclick="downloadInvoice()" class="action-btn inline-flex items-center px-6 py-3 border border-gray-300 text-xs font-bold tracking-widest uppercase hover:border-luxury-black hover:bg-luxury-black hover:text-white transition-all">
+                        <i class="ph ph-download-simple mr-2"></i>
+                        Download PDF
+                    </button>
+                    <button onclick="window.print()" class="action-btn inline-flex items-center px-6 py-3 border border-gray-300 text-xs font-bold tracking-widest uppercase hover:border-luxury-black hover:bg-luxury-black hover:text-white transition-all">
+                        <i class="ph ph-printer mr-2"></i>
+                        Print
+                    </button>
+                </div>
+            </div>
+
+            <!-- Invoice Paper -->
+            <div class="invoice-paper p-8 md:p-12">
+                
+                <!-- Invoice Header -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12 pb-8 border-b border-gray-200">
+                    <div>
+                        <a href="index.html" class="font-serif text-4xl tracking-widest uppercase font-semibold block mb-2">Maison</a>
+                        <p class="text-sm text-gray-500">Luxury Fashion House</p>
+                    </div>
+                    <div class="text-right">
+                        <h1 class="font-serif text-3xl text-luxury-black mb-2">INVOICE</h1>
+                        <p class="text-sm text-gray-500">#INV-2024-001</p>
+                    </div>
+                </div>
+
+                <!-- Invoice Status & Dates -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <div>
+                        <p class="text-xs font-bold tracking-widest uppercase text-gray-400 mb-2">Invoice Status</p>
+                        <span class="status-badge status-completed">
+                            <i class="ph ph-check-circle mr-1"></i>
+                            Completed
+                        </span>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold tracking-widest uppercase text-gray-400 mb-2">Invoice Date</p>
+                        <p class="text-sm font-semibold">January 15, 2024</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold tracking-widest uppercase text-gray-400 mb-2">Order Number</p>
+                        <p class="text-sm font-semibold">#ORD-4521</p>
+                    </div>
+                </div>
+
+                <!-- Customer & Company Info -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
+                    <!-- Bill To -->
+                    <div>
+                        <h3 class="text-xs font-bold tracking-widest uppercase text-gray-400 mb-4">Bill To</h3>
+                        <div class="text-sm">
+                            <p class="font-semibold text-luxury-black mb-2">John Doe</p>
+                            <p class="text-gray-600">123 Avenue Montaigne</p>
+                            <p class="text-gray-600">Paris, 75008</p>
+                            <p class="text-gray-600">France</p>
+                            <p class="text-gray-600 mt-3">
+                                <i class="ph ph-envelope mr-2"></i>
+                                john.doe@email.com
+                            </p>
+                            <p class="text-gray-600">
+                                <i class="ph ph-phone mr-2"></i>
+                                +33 1 23 45 67 89
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Ship To -->
+                    <div>
+                        <h3 class="text-xs font-bold tracking-widest uppercase text-gray-400 mb-4">Ship To</h3>
+                        <div class="text-sm">
+                            <p class="font-semibold text-luxury-black mb-2">John Doe</p>
+                            <p class="text-gray-600">123 Avenue Montaigne</p>
+                            <p class="text-gray-600">Paris, 75008</p>
+                            <p class="text-gray-600">France</p>
+                            <p class="text-gray-600 mt-3">
+                                <i class="ph ph-truck mr-2"></i>
+                                Standard Shipping (5-7 days)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Company Details -->
+                <div class="bg-luxury-gray p-6 mb-12">
+                    <h3 class="text-xs font-bold tracking-widest uppercase text-gray-400 mb-4">From</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <p class="font-semibold text-luxury-black">MAISON Fashion House</p>
+                            <p class="text-gray-600">123 Avenue Montaigne</p>
+                            <p class="text-gray-600">Paris, 75008</p>
+                            <p class="text-gray-600">France</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-600">
+                                <i class="ph ph-envelope mr-2"></i>
+                                concierge@maison.com
+                            </p>
+                            <p class="text-gray-600">
+                                <i class="ph ph-phone mr-2"></i>
+                                +33 1 23 45 67 89
+                            </p>
+                            <p class="text-gray-600">
+                                <i class="ph ph-globe mr-2"></i>
+                                www.maison.com
+                            </p>
+                            <p class="text-gray-600">
+                                <i class="ph ph-identification-card mr-2"></i>
+                                VAT: FR12345678901
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Invoice Items Table -->
+                <div class="mb-12">
+                    <div class="grid grid-cols-12 gap-4 p-4 bg-luxury-gray border-t border-b border-gray-200">
+                        <div class="col-span-6 md:col-span-6">
+                            <span class="text-xs font-bold tracking-widest uppercase text-gray-500">Product</span>
+                        </div>
+                        <div class="col-span-2 text-center">
+                            <span class="text-xs font-bold tracking-widest uppercase text-gray-500">Qty</span>
+                        </div>
+                        <div class="col-span-2 text-right">
+                            <span class="text-xs font-bold tracking-widest uppercase text-gray-500">Price</span>
+                        </div>
+                        <div class="col-span-2 text-right">
+                            <span class="text-xs font-bold tracking-widest uppercase text-gray-500">Total</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 1 -->
+                    <div class="grid grid-cols-12 gap-4 p-4 border-b border-gray-200 items-center">
+                        <div class="col-span-6 flex items-center space-x-4">
+                            <div class="w-16 h-20 overflow-hidden bg-gray-100 flex-shrink-0">
+                                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=200&auto=format&fit=crop" 
+                                     alt="The Silk Blouse" 
+                                     class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-luxury-black">The Silk Blouse</p>
+                                <p class="text-xs text-gray-500">Color: Ivory White</p>
+                                <p class="text-xs text-gray-500">Size: S</p>
+                                <p class="text-xs text-gray-400">SKU: MS-SB-001</p>
+                            </div>
+                        </div>
+                        <div class="col-span-2 text-center">
+                            <p class="text-sm text-gray-600">1</p>
+                        </div>
+                        <div class="col-span-2 text-right">
+                            <p class="text-sm text-gray-600">$450.00</p>
+                        </div>
+                        <div class="col-span-2 text-right">
+                            <p class="text-sm font-semibold text-luxury-black">$450.00</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="grid grid-cols-12 gap-4 p-4 border-b border-gray-200 items-center">
+                        <div class="col-span-6 flex items-center space-x-4">
+                            <div class="w-16 h-20 overflow-hidden bg-gray-100 flex-shrink-0">
+                                <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=200&auto=format&fit=crop" 
+                                     alt="The Classic Tote" 
+                                     class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-luxury-black">The Classic Tote</p>
+                                <p class="text-xs text-gray-500">Color: Black</p>
+                                <p class="text-xs text-gray-500">Size: One Size</p>
+                                <p class="text-xs text-gray-400">SKU: MA-CT-002</p>
+                            </div>
+                        </div>
+                        <div class="col-span-2 text-center">
+                            <p class="text-sm text-gray-600">1</p>
+                        </div>
+                        <div class="col-span-2 text-right">
+                            <p class="text-sm text-gray-600">$650.00</p>
+                        </div>
+                        <div class="col-span-2 text-right">
+                            <p class="text-sm font-semibold text-luxury-black">$650.00</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="grid grid-cols-12 gap-4 p-4 items-center">
+                        <div class="col-span-6 flex items-center space-x-4">
+                            <div class="w-16 h-20 overflow-hidden bg-gray-100 flex-shrink-0">
+                                <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=200&auto=format&fit=crop" 
+                                     alt="Pointed Toe Pumps" 
+                                     class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-luxury-black">Pointed Toe Pumps</p>
+                                <p class="text-xs text-gray-500">Color: Black</p>
+                                <p class="text-xs text-gray-500">Size: 38</p>
+                                <p class="text-xs text-gray-400">SKU: MF-PP-003</p>
+                            </div>
+                        </div>
+                        <div class="col-span-2 text-center">
+                            <p class="text-sm text-gray-600">1</p>
+                        </div>
+                        <div class="col-span-2 text-right">
+                            <p class="text-sm text-gray-600">$410.00</p>
+                        </div>
+                        <div class="col-span-2 text-right">
+                            <p class="text-sm font-semibold text-luxury-black">$410.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pricing Summary -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
+                    <div>
+                        <h3 class="text-xs font-bold tracking-widest uppercase text-gray-400 mb-4">Payment Information</h3>
+                        <div class="flex items-center space-x-4 mb-3">
+                            <i class="ph ph-credit-card text-3xl text-gray-400"></i>
+                            <div>
+                                <p class="text-sm font-semibold text-luxury-black">Visa ending in 4242</p>
+                                <p class="text-xs text-gray-500">Paid on January 15, 2024</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-500">
+                            <i class="ph ph-receipt mr-1"></i>
+                            Transaction ID: TXN-2024-001-4521
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <div class="bg-luxury-gray p-6">
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Subtotal</span>
+                                    <span class="text-sm font-semibold">$1,510.00</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Shipping</span>
+                                    <span class="text-sm font-semibold text-status-success">FREE</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Tax (8%)</span>
+                                    <span class="text-sm font-semibold">$120.80</span>
+                                </div>
+                                <div class="flex justify-between items-center pt-4 border-t border-gray-300">
+                                    <span class="text-base font-bold tracking-widest uppercase">Total</span>
+                                    <span class="text-2xl font-serif font-semibold">$1,630.80</span>
+                                </div>
+                                <p class="text-xs text-gray-500 text-right">
+                                    Amount paid in full
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notes & Terms -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12 pb-12 border-b border-gray-200">
+                    <div>
+                        <h3 class="text-xs font-bold tracking-widest uppercase text-gray-400 mb-4">Customer Notes</h3>
+                        <p class="text-sm text-gray-600 italic">
+                            "Please leave package at front door if no one is home. Thank you!"
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-bold tracking-widest uppercase text-gray-400 mb-4">Terms & Conditions</h3>
+                        <ul class="text-sm text-gray-600 space-y-2">
+                            <li>• Payment is due upon receipt of invoice</li>
+                            <li>• 30-day return policy from delivery date</li>
+                            <li>• Items must be unworn with tags attached</li>
+                            <li>• For questions, contact concierge@maison.com</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Thank You Message -->
+                <div class="text-center py-8">
+                    <p class="font-serif text-2xl text-luxury-black mb-2">Thank You for Your Purchase</p>
+                    <p class="text-sm text-gray-500">We appreciate your business and hope you love your items.</p>
+                </div>
+
+                <!-- Footer -->
+                <div class="pt-8 border-t border-gray-200 text-center">
+                    <p class="text-xs text-gray-400">
+                        MAISON Fashion House © 2024. All rights reserved.
+                    </p>
+                    <p class="text-xs text-gray-400 mt-1">
+                        This is a computer-generated invoice. No signature required.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Additional Actions -->
+            <div class="mt-8 flex flex-col sm:flex-row justify-between items-center gap-4 no-print">
+                <div class="flex items-center space-x-4 text-sm text-gray-500">
+                    <i class="ph ph-shield-check text-lg"></i>
+                    <span>Secure Transaction</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="invoices.html" class="text-sm font-bold tracking-widest uppercase text-gray-500 hover:text-luxury-black transition-colors">
+                        View All Invoices
+                    </a>
+                    <a href="account.html" class="text-sm font-bold tracking-widest uppercase text-gray-500 hover:text-luxury-black transition-colors">
+                        My Account
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- HELP SECTION -->
+    <section class="py-16 bg-white border-t border-gray-100 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-3xl text-luxury-black mb-4">Need Help?</h2>
+                <p class="text-gray-500 font-light">Our customer service team is here to assist you</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-6">
+                    <i class="ph ph-envelope-simple text-4xl text-luxury-black mb-4"></i>
+                    <h3 class="font-semibold mb-2">Email Us</h3>
+                    <p class="text-sm text-gray-500 mb-3">concierge@maison.com</p>
+                    <a href="mailto:concierge@maison.com" class="text-xs font-bold tracking-widest uppercase text-luxury-black hover:text-gray-600">
+                        Send Message →
+                    </a>
+                </div>
+                <div class="text-center p-6">
+                    <i class="ph ph-phone text-4xl text-luxury-black mb-4"></i>
+                    <h3 class="font-semibold mb-2">Call Us</h3>
+                    <p class="text-sm text-gray-500 mb-3">+33 1 23 45 67 89</p>
+                    <p class="text-xs text-gray-400">Mon-Fri, 9AM-6PM CET</p>
+                </div>
+                <div class="text-center p-6">
+                    <i class="ph ph-chat-circle-text text-4xl text-luxury-black mb-4"></i>
+                    <h3 class="font-semibold mb-2">Live Chat</h3>
+                    <p class="text-sm text-gray-500 mb-3">Average response time: 2 min</p>
+                    <button class="text-xs font-bold tracking-widest uppercase text-luxury-black hover:text-gray-600">
+                        Start Chat →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="py-24 bg-luxury-black text-white no-print">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="mb-6 flex justify-center">
+                <i class="ph ph-envelope-simple text-4xl text-white/80"></i>
+            </div>
+            <h2 class="font-serif text-4xl md:text-5xl mb-4">Join the Inner Circle</h2>
+            <p class="font-sans text-gray-400 font-light text-lg mb-10 max-w-xl mx-auto">
+                Be the first to access new collections, private sales, and editorial content.
+                <span class="text-white/60 italic">Complimentary shipping on your first order.</span>
+            </p>
+            <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto mb-6">
+                <input type="email" placeholder="Your email address" 
+                       class="w-full bg-transparent border border-white/30 text-white px-6 py-4 focus:outline-none focus:border-white transition-colors placeholder-gray-500 font-sans text-sm tracking-wide">
+                <button type="submit" class="bg-white text-luxury-black px-8 py-4 text-xs font-bold tracking-widest uppercase hover:bg-gray-200 transition-colors whitespace-nowrap">
+                    Subscribe
+                </button>
+            </form>
+            <p class="text-[10px] text-gray-500 uppercase tracking-widest">
+                By subscribing, you agree to our Privacy Policy. Unsubscribe anytime.
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-luxury-black text-white pt-20 pb-10 border-t border-white/10 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+                <div class="lg:col-span-1">
+                    <a href="#" class="font-serif text-2xl tracking-widest uppercase font-semibold mb-6 block">Maison</a>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">
+                        Redefining modern luxury through timeless design and exceptional craftsmanship.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph ph-instagram-logo text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph ph-facebook-logo text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph ph-pinterest-logo text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph ph-twitter-logo text-xl"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-6 text-gray-500">Shop</h4>
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">New Arrivals</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Clothing</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Shoes</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Accessories</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Sale</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-6 text-gray-500">Client Services</h4>
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Shipping & Returns</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Track Order</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-6 text-gray-500">The House</h4>
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">About Maison</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Sustainability</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Careers</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Press</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-6 text-gray-500">Contact</h4>
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li class="flex items-start space-x-3"><i class="ph ph-map-pin mt-1"></i><span>123 Avenue Montaigne,<br>Paris, France 75008</span></li>
+                        <li class="flex items-center space-x-3"><i class="ph ph-phone"></i><span>+33 1 23 45 67 89</span></li>
+                        <li class="flex items-center space-x-3"><i class="ph ph-envelope"></i><span>concierge@maison.com</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-gray-500 font-light">&copy; 2024 Maison Fashion House. All rights reserved.</p>
+                <div class="flex items-center space-x-4 text-gray-500">
+                    <i class="ph ph-credit-card text-xl"></i>
+                    <span class="text-xs font-light">Secure Payment</span>
+                </div>
+                <div class="flex space-x-6 text-xs text-gray-500 font-light">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Mobile Menu
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+            const body = document.body;
+
+            function openMenu() {
+                mobileMenu.classList.remove('-translate-x-full');
+                mobileMenuOverlay.classList.remove('hidden');
+                mobileMenu.classList.add('active');
+                body.style.overflow = 'hidden';
+            }
+
+            function closeMenu() {
+                mobileMenu.classList.add('-translate-x-full');
+                mobileMenuOverlay.classList.add('hidden');
+                mobileMenu.classList.remove('active');
+                body.style.overflow = '';
+            }
+
+            mobileMenuBtn.addEventListener('click', openMenu);
+            closeMenuBtn.addEventListener('click', closeMenu);
+            mobileMenuOverlay.addEventListener('click', closeMenu);
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && !mobileMenu.classList.contains('-translate-x-full')) {
+                    closeMenu();
+                }
+            });
+
+            const menuLinks = mobileMenu.querySelectorAll('a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+        });
+
+        // Download Invoice (Simulated)
+        function downloadInvoice() {
+            // In production, this would generate and download a PDF
+            alert('Invoice PDF download initiated. In production, this would generate a PDF file.');
+        }
+
+        // Print Invoice
+        function printInvoice() {
+            window.print();
+        }
+    </script>
+</body>
+</html>

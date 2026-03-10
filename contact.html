@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | MAISON Luxury Fashion</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        'luxury-black': '#1a1a1a',
+                        'luxury-gray': '#f4f4f4',
+                        'gold-accent': '#D4AF37',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fff; }
+        ::-webkit-scrollbar-thumb { background: #1a1a1a; }
+        
+        /* Mobile Menu Transition */
+        #mobile-menu {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .menu-item {
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.3s ease;
+        }
+        
+        #mobile-menu.active .menu-item {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        #mobile-menu.active .menu-item:nth-child(1) { transition-delay: 0.1s; }
+        #mobile-menu.active .menu-item:nth-child(2) { transition-delay: 0.15s; }
+        #mobile-menu.active .menu-item:nth-child(3) { transition-delay: 0.2s; }
+        #mobile-menu.active .menu-item:nth-child(4) { transition-delay: 0.25s; }
+        #mobile-menu.active .menu-item:nth-child(5) { transition-delay: 0.3s; }
+
+        /* Form Input Styling */
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            border: 1px solid #e5e5e5;
+            padding: 14px 16px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            border-color: #1a1a1a;
+            outline: none;
+            box-shadow: 0 0 0 1px #1a1a1a;
+        }
+        
+        .form-input.error, .form-textarea.error, .form-select.error {
+            border-color: #dc2626;
+        }
+
+        /* Error Message */
+        .error-message {
+            color: #dc2626;
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+        
+        .form-input.error + .error-message,
+        .form-textarea.error + .error-message,
+        .form-select.error + .error-message {
+            display: block;
+        }
+
+        /* Success Message */
+        .success-message {
+            background-color: #D1FAE5;
+            color: #059669;
+            padding: 16px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Loading State */
+        .loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* FAQ Accordion */
+        .faq-item {
+            border-bottom: 1px solid #e5e5e5;
+        }
+        
+        .faq-question {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .faq-question:hover {
+            color: #1a1a1a;
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-answer.active {
+            max-height: 500px;
+        }
+        
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-icon.active {
+            transform: rotate(180deg);
+        }
+
+        /* Contact Card */
+        .contact-card {
+            border: 1px solid #e5e5e5;
+            transition: all 0.2s;
+        }
+        
+        .contact-card:hover {
+            border-color: #1a1a1a;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        /* Map Container */
+        .map-container {
+            height: 400px;
+            background: linear-gradient(135deg, #f4f4f4 0%, #e5e5e5 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .map-placeholder {
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        /* Live Chat Button */
+        .live-chat-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #1a1a1a;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.2s;
+            z-index: 100;
+        }
+        
+        .live-chat-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+        
+        .live-chat-btn::before {
+            content: 'Live Chat';
+            position: absolute;
+            right: 70px;
+            background: #1a1a1a;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+        
+        .live-chat-btn:hover::before {
+            opacity: 1;
+        }
+
+        /* Response Time Badge */
+        .response-time {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        
+        .response-time.online {
+            background-color: #D1FAE5;
+            color: #059669;
+        }
+        
+        .response-time.offline {
+            background-color: #FEF3C7;
+            color: #D97706;
+        }
+    </style>
+</head>
+<body class="font-sans text-luxury-black antialiased bg-white">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-luxury-black hover:text-gray-600 p-2" aria-label="Open menu">
+                        <i class="ph ph-list text-2xl"></i>
+                    </button>
+                </div>
+                <div class="flex-shrink-0 flex items-center justify-center w-full md:w-auto absolute md:relative left-0 right-0 pointer-events-none md:pointer-events-auto">
+                    <a href="index.html" class="font-serif text-3xl tracking-widest uppercase font-semibold pointer-events-auto">Maison</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <div class="flex space-x-8 text-xs font-bold tracking-widest uppercase">
+                        <a href="index.html" class="hover:text-gray-500 transition-colors">Home</a>
+                        <a href="shop.html" class="hover:text-gray-500 transition-colors">Shop</a>
+                        <a href="#" class="hover:text-gray-500 transition-colors">Collections</a>
+                        <a href="#" class="hover:text-gray-500 transition-colors">Editorial</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <button class="text-luxury-black hover:text-gray-600">
+                        <i class="ph ph-magnifying-glass text-xl"></i>
+                    </button>
+                    <button class="text-luxury-black hover:text-gray-600 hidden sm:block">
+                        <i class="ph ph-user text-xl"></i>
+                    </button>
+                    <button class="text-luxury-black hover:text-gray-600 relative">
+                        <i class="ph ph-shopping-bag text-xl"></i>
+                        <span class="absolute -top-1 -right-2 bg-luxury-black text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden"></div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="fixed inset-y-0 left-0 w-80 bg-white z-50 transform -translate-x-full md:hidden flex flex-col">
+            <div class="flex justify-between items-center p-6 border-b border-gray-100">
+                <span class="font-serif text-2xl tracking-widest uppercase">Maison</span>
+                <button id="close-menu-btn" class="text-luxury-black hover:text-gray-600 p-2" aria-label="Close menu">
+                    <i class="ph ph-x text-2xl"></i>
+                </button>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto py-8">
+                <nav class="flex flex-col space-y-2 px-6">
+                    <a href="index.html" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Home</a>
+                    <a href="shop.html" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Shop</a>
+                    <a href="#" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Collections</a>
+                    <a href="#" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Editorial</a>
+                    <a href="account.html" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Account</a>
+                </nav>
+            </div>
+            
+            <div class="p-6 border-t border-gray-100">
+                <div class="flex items-center space-x-4 mb-4">
+                    <button class="text-luxury-black hover:text-gray-600 transition">
+                        <i class="ph ph-magnifying-glass text-xl"></i>
+                    </button>
+                    <button class="text-luxury-black hover:text-gray-600 transition">
+                        <i class="ph ph-user text-xl"></i>
+                    </button>
+                    <button class="text-luxury-black hover:text-gray-600 transition relative">
+                        <i class="ph ph-shopping-bag text-xl"></i>
+                        <span class="absolute -top-1 -right-2 bg-luxury-black text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+                <p class="text-xs text-gray-400">© 2024 Maison Fashion House</p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <header class="pt-32 pb-16 bg-luxury-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-xs font-bold tracking-[0.2em] uppercase text-gray-400 mb-4 block">Get in Touch</span>
+                <h1 class="font-serif text-5xl md:text-6xl text-luxury-black mb-6">Contact Us</h1>
+                <p class="font-sans text-gray-600 text-lg font-light">
+                    We're here to help. Reach out to our concierge team for any questions about your order, products, or account.
+                </p>
+                <div class="mt-6 flex items-center justify-center space-x-2">
+                    <span class="response-time online">
+                        <i class="ph ph-circle-fill mr-2 text-xs"></i>
+                        Online Now
+                    </span>
+                    <span class="text-sm text-gray-500">Average response time: 2 minutes</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTACT METHODS -->
+    <section class="py-16 -mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Email -->
+                <div class="contact-card bg-white p-8 text-center">
+                    <div class="w-16 h-16 bg-luxury-black text-white rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ph ph-envelope-simple text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-luxury-black mb-3">Email Us</h3>
+                    <p class="text-sm text-gray-500 font-light mb-4">
+                        For general inquiries and support
+                    </p>
+                    <a href="mailto:concierge@maison.com" class="text-lg font-semibold text-luxury-black hover:text-gray-600 transition-colors">
+                        concierge@maison.com
+                    </a>
+                    <p class="text-xs text-gray-400 mt-2">Response within 24 hours</p>
+                </div>
+
+                <!-- Phone -->
+                <div class="contact-card bg-white p-8 text-center">
+                    <div class="w-16 h-16 bg-luxury-black text-white rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ph ph-phone text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-luxury-black mb-3">Call Us</h3>
+                    <p class="text-sm text-gray-500 font-light mb-4">
+                        Monday - Friday, 9AM - 6PM CET
+                    </p>
+                    <a href="tel:+33123456789" class="text-lg font-semibold text-luxury-black hover:text-gray-600 transition-colors">
+                        +33 1 23 45 67 89
+                    </a>
+                    <p class="text-xs text-gray-400 mt-2">Toll-free in France</p>
+                </div>
+
+                <!-- Live Chat -->
+                <div class="contact-card bg-white p-8 text-center">
+                    <div class="w-16 h-16 bg-luxury-black text-white rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ph ph-chat-circle-text text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-luxury-black mb-3">Live Chat</h3>
+                    <p class="text-sm text-gray-500 font-light mb-4">
+                        Instant support from our team
+                    </p>
+                    <button onclick="openLiveChat()" class="text-lg font-semibold text-luxury-black hover:text-gray-600 transition-colors">
+                        Start Chat
+                    </button>
+                    <p class="text-xs text-gray-400 mt-2">Average wait: 2 minutes</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT FORM & INFO -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- Contact Form -->
+                <div>
+                    <h2 class="font-serif text-3xl text-luxury-black mb-2">Send Us a Message</h2>
+                    <p class="text-gray-500 font-light mb-8">Fill out the form below and we'll get back to you within 24 hours.</p>
+
+                    <!-- Success Message -->
+                    <div id="success-message" class="success-message mb-6">
+                        <i class="ph ph-check-circle mr-2"></i>
+                        <span>Message sent successfully! We'll respond within 24 hours.</span>
+                    </div>
+
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="first-name" class="text-xs font-bold tracking-widest uppercase text-gray-500 block mb-2">First Name *</label>
+                                <input type="text" id="first-name" class="form-input" placeholder="John">
+                                <p class="error-message">First name is required</p>
+                            </div>
+                            <div>
+                                <label for="last-name" class="text-xs font-bold tracking-widest uppercase text-gray-500 block mb-2">Last Name *</label>
+                                <input type="text" id="last-name" class="form-input" placeholder="Doe">
+                                <p class="error-message">Last name is required</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="email" class="text-xs font-bold tracking-widest uppercase text-gray-500 block mb-2">Email Address *</label>
+                            <input type="email" id="email" class="form-input" placeholder="your@email.com">
+                            <p class="error-message">Please enter a valid email address</p>
+                        </div>
+
+                        <div>
+                            <label for="phone" class="text-xs font-bold tracking-widest uppercase text-gray-500 block mb-2">Phone Number</label>
+                            <input type="tel" id="phone" class="form-input" placeholder="+33 1 23 45 67 89">
+                        </div>
+
+                        <div>
+                            <label for="subject" class="text-xs font-bold tracking-widest uppercase text-gray-500 block mb-2">Subject *</label>
+                            <select id="subject" class="form-select">
+                                <option value="">Select a subject</option>
+                                <option value="order">Order Inquiry</option>
+                                <option value="product">Product Question</option>
+                                <option value="shipping">Shipping & Delivery</option>
+                                <option value="returns">Returns & Exchanges</option>
+                                <option value="account">Account Issues</option>
+                                <option value="payment">Payment Issues</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <p class="error-message">Please select a subject</p>
+                        </div>
+
+                        <div>
+                            <label for="order-number" class="text-xs font-bold tracking-widest uppercase text-gray-500 block mb-2">Order Number (Optional)</label>
+                            <input type="text" id="order-number" class="form-input" placeholder="#ORD-XXXX">
+                        </div>
+
+                        <div>
+                            <label for="message" class="text-xs font-bold tracking-widest uppercase text-gray-500 block mb-2">Message *</label>
+                            <textarea id="message" class="form-textarea" rows="5" placeholder="How can we help you?"></textarea>
+                            <p class="error-message">Please enter your message</p>
+                            <p class="text-xs text-gray-400 mt-2 text-right"><span id="char-count">0</span>/1000 characters</p>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <input type="checkbox" id="newsletter" class="w-4 h-4 mt-1">
+                            <label for="newsletter" class="text-sm text-gray-600 font-light">
+                                Subscribe to our newsletter for exclusive offers and updates
+                            </label>
+                        </div>
+
+                        <button type="submit" id="submit-btn" class="w-full bg-luxury-black text-white py-4 text-xs font-bold tracking-widest uppercase hover:bg-gray-800 transition-colors">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div>
+                    <h2 class="font-serif text-3xl text-luxury-black mb-2">Visit Our Boutique</h2>
+                    <p class="text-gray-500 font-light mb-8">Experience our collections in person at our flagship stores.</p>
+
+                    <!-- Store Locations -->
+                    <div class="space-y-6 mb-12">
+                        
+                        <!-- Paris Flagship -->
+                        <div class="contact-card p-6">
+                            <div class="flex items-start space-x-4 mb-4">
+                                <div class="w-12 h-12 bg-luxury-black text-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="ph ph-storefront text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-luxury-black mb-1">Paris Flagship</h3>
+                                    <p class="text-sm text-gray-600">123 Avenue Montaigne, 75008 Paris, France</p>
+                                    <p class="text-sm text-gray-600 mt-1">+33 1 23 45 67 89</p>
+                                    <div class="flex items-center space-x-2 mt-2">
+                                        <span class="text-xs text-green-600"><i class="ph ph-circle-fill mr-1"></i>Open Now</span>
+                                        <span class="text-xs text-gray-400">10AM - 8PM</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex space-x-3">
+                                <a href="#" class="text-xs font-bold tracking-widest uppercase text-luxury-black hover:text-gray-600 flex items-center">
+                                    <i class="ph ph-map-pin mr-1"></i>
+                                    Get Directions
+                                </a>
+                                <a href="#" class="text-xs font-bold tracking-widest uppercase text-gray-500 hover:text-luxury-black flex items-center">
+                                    <i class="ph ph-calendar mr-1"></i>
+                                    Book Appointment
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- London Store -->
+                        <div class="contact-card p-6">
+                            <div class="flex items-start space-x-4 mb-4">
+                                <div class="w-12 h-12 bg-luxury-black text-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="ph ph-storefront text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-luxury-black mb-1">London Store</h3>
+                                    <p class="text-sm text-gray-600">456 Bond Street, London W1S 1AB, UK</p>
+                                    <p class="text-sm text-gray-600 mt-1">+44 20 1234 5678</p>
+                                    <div class="flex items-center space-x-2 mt-2">
+                                        <span class="text-xs text-green-600"><i class="ph ph-circle-fill mr-1"></i>Open Now</span>
+                                        <span class="text-xs text-gray-400">10AM - 7PM</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex space-x-3">
+                                <a href="#" class="text-xs font-bold tracking-widest uppercase text-luxury-black hover:text-gray-600 flex items-center">
+                                    <i class="ph ph-map-pin mr-1"></i>
+                                    Get Directions
+                                </a>
+                                <a href="#" class="text-xs font-bold tracking-widest uppercase text-gray-500 hover:text-luxury-black flex items-center">
+                                    <i class="ph ph-calendar mr-1"></i>
+                                    Book Appointment
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- New York Store -->
+                        <div class="contact-card p-6">
+                            <div class="flex items-start space-x-4 mb-4">
+                                <div class="w-12 h-12 bg-luxury-black text-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="ph ph-storefront text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-luxury-black mb-1">New York Store</h3>
+                                    <p class="text-sm text-gray-600">789 Fifth Avenue, New York, NY 10022, USA</p>
+                                    <p class="text-sm text-gray-600 mt-1">+1 212 345 6789</p>
+                                    <div class="flex items-center space-x-2 mt-2">
+                                        <span class="text-xs text-gray-400"><i class="ph ph-circle-fill mr-1"></i>Closed</span>
+                                        <span class="text-xs text-gray-400">10AM - 8PM EST</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex space-x-3">
+                                <a href="#" class="text-xs font-bold tracking-widest uppercase text-luxury-black hover:text-gray-600 flex items-center">
+                                    <i class="ph ph-map-pin mr-1"></i>
+                                    Get Directions
+                                </a>
+                                <a href="#" class="text-xs font-bold tracking-widest uppercase text-gray-500 hover:text-luxury-black flex items-center">
+                                    <i class="ph ph-calendar mr-1"></i>
+                                    Book Appointment
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Social Media -->
+                    <div>
+                        <h3 class="font-serif text-xl text-luxury-black mb-4">Follow Us</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-12 h-12 bg-luxury-gray flex items-center justify-center hover:bg-luxury-black hover:text-white transition-colors">
+                                <i class="ph ph-instagram-logo text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-luxury-gray flex items-center justify-center hover:bg-luxury-black hover:text-white transition-colors">
+                                <i class="ph ph-facebook-logo text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-luxury-gray flex items-center justify-center hover:bg-luxury-black hover:text-white transition-colors">
+                                <i class="ph ph-pinterest-logo text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-luxury-gray flex items-center justify-center hover:bg-luxury-black hover:text-white transition-colors">
+                                <i class="ph ph-twitter-logo text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="py-16 bg-luxury-gray">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold tracking-[0.2em] uppercase text-gray-400 mb-4 block">Help Center</span>
+                <h2 class="font-serif text-4xl text-luxury-black mb-4">Frequently Asked Questions</h2>
+                <p class="text-gray-500 font-light">Find quick answers to common questions</p>
+            </div>
+
+            <div class="space-y-4">
+                
+                <!-- FAQ Item 1 -->
+                <div class="faq-item bg-white">
+                    <div class="faq-question p-6 flex justify-between items-center" onclick="toggleFaq(this)">
+                        <h3 class="font-semibold text-luxury-black">What are your shipping options?</h3>
+                        <i class="ph ph-caret-down faq-icon text-xl text-gray-400"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="p-6 pt-0 text-gray-600 font-light">
+                            <p class="mb-3">We offer three shipping options:</p>
+                            <ul class="space-y-2 text-sm">
+                                <li>• <strong>Standard Shipping:</strong> 5-7 business days (Free on orders over $300)</li>
+                                <li>• <strong>Express Shipping:</strong> 2-3 business days ($25)</li>
+                                <li>• <strong>Overnight Shipping:</strong> Next business day ($45)</li>
+                            </ul>
+                            <p class="mt-3 text-sm">International shipping is available to 50+ countries with delivery times of 7-14 business days.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item bg-white">
+                    <div class="faq-question p-6 flex justify-between items-center" onclick="toggleFaq(this)">
+                        <h3 class="font-semibold text-luxury-black">What is your return policy?</h3>
+                        <i class="ph ph-caret-down faq-icon text-xl text-gray-400"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="p-6 pt-0 text-gray-600 font-light">
+                            <p class="mb-3">We offer a hassle-free 30-day return policy:</p>
+                            <ul class="space-y-2 text-sm">
+                                <li>• Items must be unworn and in original packaging</li>
+                                <li>• All tags must be attached</li>
+                                <li>• Return shipping is complimentary</li>
+                                <li>• Refunds processed within 5-7 business days</li>
+                            </ul>
+                            <p class="mt-3 text-sm">Sale items are final sale and cannot be returned unless defective.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item bg-white">
+                    <div class="faq-question p-6 flex justify-between items-center" onclick="toggleFaq(this)">
+                        <h3 class="font-semibold text-luxury-black">How do I track my order?</h3>
+                        <i class="ph ph-caret-down faq-icon text-xl text-gray-400"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="p-6 pt-0 text-gray-600 font-light">
+                            <p class="mb-3">Once your order ships, you'll receive a tracking number via email. You can also:</p>
+                            <ul class="space-y-2 text-sm">
+                                <li>• Log into your account and view order history</li>
+                                <li>• Click the tracking link in your shipping confirmation email</li>
+                                <li>• Contact our concierge team with your order number</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="faq-item bg-white">
+                    <div class="faq-question p-6 flex justify-between items-center" onclick="toggleFaq(this)">
+                        <h3 class="font-semibold text-luxury-black">Do you offer gift wrapping?</h3>
+                        <i class="ph ph-caret-down faq-icon text-xl text-gray-400"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="p-6 pt-0 text-gray-600 font-light">
+                            <p class="mb-3">Yes! We offer complimentary gift wrapping for all orders:</p>
+                            <ul class="space-y-2 text-sm">
+                                <li>• Select gift wrapping at checkout</li>
+                                <li>• Add a personalized message card (free)</li>
+                                <li>• Items arrive in our signature Maison packaging</li>
+                            </ul>
+                            <p class="mt-3 text-sm">Gift receipts are included without pricing information.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="faq-item bg-white">
+                    <div class="faq-question p-6 flex justify-between items-center" onclick="toggleFaq(this)">
+                        <h3 class="font-semibold text-luxury-black">How do I book a private appointment?</h3>
+                        <i class="ph ph-caret-down faq-icon text-xl text-gray-400"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="p-6 pt-0 text-gray-600 font-light">
+                            <p class="mb-3">Book a private shopping appointment at any of our boutiques:</p>
+                            <ul class="space-y-2 text-sm">
+                                <li>• Click "Book Appointment" on the store location</li>
+                                <li>• Call our concierge team directly</li>
+                                <li>• Email us with your preferred date and time</li>
+                            </ul>
+                            <p class="mt-3 text-sm">Private appointments include personal styling, champagne service, and exclusive access to new collections.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-12">
+                <p class="text-gray-500 font-light mb-4">Still have questions?</p>
+                <a href="#contact-form" class="inline-block bg-luxury-black text-white px-8 py-4 text-xs font-bold tracking-widest uppercase hover:bg-gray-800 transition-colors">
+                    Contact Our Team
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP SECTION -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-4xl text-luxury-black mb-4">Our Locations Worldwide</h2>
+                <p class="text-gray-500 font-light">Visit us at one of our flagship boutiques</p>
+            </div>
+            
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <i class="ph ph-map-trifold text-6xl mb-4"></i>
+                    <p class="text-lg font-semibold mb-2">Interactive Map</p>
+                    <p class="text-sm">In production, this would display an interactive map with all store locations</p>
+                </div>
+                <!-- In production, embed Google Maps or similar here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CUSTOMER TESTIMONIALS -->
+    <section class="py-16 bg-luxury-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold tracking-[0.2em] uppercase text-gray-400 mb-4 block">Customer Care</span>
+                <h2 class="font-serif text-4xl text-luxury-black">What Our Clients Say</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8">
+                    <div class="flex items-center space-x-1 mb-4">
+                        <i class="ph ph-star text-luxury-black"></i>
+                        <i class="ph ph-star text-luxury-black"></i>
+                        <i class="ph ph-star text-luxury-black"></i>
+                        <i class="ph ph-star text-luxury-black"></i>
+                        <i class="ph ph-star text-luxury-black"></i>
+                    </div>
+                    <p class="text-gray-600 font-light italic mb-6">
+                        "The customer service at Maison is exceptional. They helped me find the perfect outfit for a special event and even arranged express shipping."
+                    </p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center">
+                            <span class="text-xs font-bold">SM</span>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold">Sarah M.</p>
+                            <p class="text-xs text-gray-400">Paris, France</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8">
+                    <div class="flex items-center space-x-1 mb-4">
+                        <i class="ph ph-star text-luxury-black"></i>
+                        <i class="ph ph-star text-luxury-black"></i>
+                        <i class="ph ph-star text-luxury-black"></i>
+                        <i class="ph ph-star text-luxury-black"></i>
+                        <i class="ph ph-star text-luxury-black"></i>
+                    </div>
+                    <p class="text-gray-600 font-light italic mb-6">
+                        "I had an issue with my order and the team resolved it within hours. The level of care and attention is what keeps me coming back."
+                    </p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center">
+                            <span class="text-xs font-bold">JL</span>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold">James L.</p>
+                            <p class="text-xs text-gray-400">London, UK</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-8">
+                    <div class="flex items-center space-x-1 mb-4">
+                        <i class="ph ph-star text-luxury-black"></i>
+                        <i class="ph ph-star text-luxury-black"></i>
+                        <i class="ph ph-star text-luxury-black"></i>
+                        <i class="ph ph-star text-luxury-black"></i>
+                        <i class="ph ph-star text-luxury-black"></i>
+                    </div>
+                    <p class="text-gray-600 font-light italic mb-6">
+                        "The live chat support is incredibly helpful. I got answers to all my questions within minutes. Best online shopping experience ever."
+                    </p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center">
+                            <span class="text-xs font-bold">EW</span>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold">Emma W.</p>
+                            <p class="text-xs text-gray-400">New York, USA</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE CHAT BUTTON -->
+    <button id="live-chat-btn" class="live-chat-btn" onclick="openLiveChat()">
+        <i class="ph ph-chat-circle-dots text-2xl"></i>
+    </button>
+
+    <!-- NEWSLETTER -->
+    <section class="py-24 bg-luxury-black text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="mb-6 flex justify-center">
+                <i class="ph ph-envelope-simple text-4xl text-white/80"></i>
+            </div>
+            <h2 class="font-serif text-4xl md:text-5xl mb-4">Stay Connected</h2>
+            <p class="font-sans text-gray-400 font-light text-lg mb-10 max-w-xl mx-auto">
+                Subscribe for exclusive offers, early access to new collections, and style inspiration.
+                <span class="text-white/60 italic">Complimentary shipping on your first order.</span>
+            </p>
+            <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto mb-6">
+                <input type="email" placeholder="Your email address" 
+                       class="w-full bg-transparent border border-white/30 text-white px-6 py-4 focus:outline-none focus:border-white transition-colors placeholder-gray-500 font-sans text-sm tracking-wide">
+                <button type="submit" class="bg-white text-luxury-black px-8 py-4 text-xs font-bold tracking-widest uppercase hover:bg-gray-200 transition-colors whitespace-nowrap">
+                    Subscribe
+                </button>
+            </form>
+            <p class="text-[10px] text-gray-500 uppercase tracking-widest">
+                By subscribing, you agree to our Privacy Policy. Unsubscribe anytime.
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-luxury-black text-white pt-20 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+                <div class="lg:col-span-1">
+                    <a href="#" class="font-serif text-2xl tracking-widest uppercase font-semibold mb-6 block">Maison</a>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">
+                        Redefining modern luxury through timeless design and exceptional craftsmanship.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph ph-instagram-logo text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph ph-facebook-logo text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph ph-pinterest-logo text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph ph-twitter-logo text-xl"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-6 text-gray-500">Shop</h4>
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">New Arrivals</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Clothing</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Shoes</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Accessories</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Sale</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-6 text-gray-500">Client Services</h4>
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Shipping & Returns</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Track Order</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-6 text-gray-500">The House</h4>
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">About Maison</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Sustainability</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Careers</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Press</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-6 text-gray-500">Contact</h4>
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li class="flex items-start space-x-3"><i class="ph ph-map-pin mt-1"></i><span>123 Avenue Montaigne,<br>Paris, France 75008</span></li>
+                        <li class="flex items-center space-x-3"><i class="ph ph-phone"></i><span>+33 1 23 45 67 89</span></li>
+                        <li class="flex items-center space-x-3"><i class="ph ph-envelope"></i><span>concierge@maison.com</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-gray-500 font-light">&copy; 2024 Maison Fashion House. All rights reserved.</p>
+                <div class="flex items-center space-x-4 text-gray-500">
+                    <i class="ph ph-credit-card text-xl"></i>
+                    <span class="text-xs font-light">Secure Payment</span>
+                </div>
+                <div class="flex space-x-6 text-xs text-gray-500 font-light">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Mobile Menu
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+            const body = document.body;
+
+            function openMenu() {
+                mobileMenu.classList.remove('-translate-x-full');
+                mobileMenuOverlay.classList.remove('hidden');
+                mobileMenu.classList.add('active');
+                body.style.overflow = 'hidden';
+            }
+
+            function closeMenu() {
+                mobileMenu.classList.add('-translate-x-full');
+                mobileMenuOverlay.classList.add('hidden');
+                mobileMenu.classList.remove('active');
+                body.style.overflow = '';
+            }
+
+            mobileMenuBtn.addEventListener('click', openMenu);
+            closeMenuBtn.addEventListener('click', closeMenu);
+            mobileMenuOverlay.addEventListener('click', closeMenu);
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && !mobileMenu.classList.contains('-translate-x-full')) {
+                    closeMenu();
+                }
+            });
+
+            const menuLinks = mobileMenu.querySelectorAll('a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+        });
+
+        // Character Counter
+        const messageInput = document.getElementById('message');
+        const charCount = document.getElementById('char-count');
+        
+        messageInput.addEventListener('input', function() {
+            const count = this.value.length;
+            charCount.textContent = count;
+            
+            if (count > 1000) {
+                charCount.classList.add('text-red-600');
+            } else {
+                charCount.classList.remove('text-red-600');
+            }
+        });
+
+        // Form Validation
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('first-name');
+            const lastName = document.getElementById('last-name');
+            const email = document.getElementById('email');
+            const subject = document.getElementById('subject');
+            const message = document.getElementById('message');
+            const submitBtn = document.getElementById('submit-btn');
+            
+            let isValid = true;
+            
+            if (!firstName.value.trim()) {
+                firstName.classList.add('error');
+                isValid = false;
+            }
+            
+            if (!lastName.value.trim()) {
+                lastName.classList.add('error');
+                isValid = false;
+            }
+            
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email.value)) {
+                email.classList.add('error');
+                isValid = false;
+            }
+            
+            if (!subject.value) {
+                subject.classList.add('error');
+                isValid = false;
+            }
+            
+            if (!message.value.trim()) {
+                message.classList.add('error');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                submitBtn.classList.add('loading');
+                submitBtn.innerHTML = '<i class="ph ph-spinner animate-spin mr-2"></i> Sending...';
+                
+                setTimeout(() => {
+                    document.getElementById('success-message').style.display = 'block';
+                    submitBtn.classList.remove('loading');
+                    submitBtn.innerHTML = 'Send Message';
+                    this.reset();
+                    charCount.textContent = '0';
+                    
+                    setTimeout(() => {
+                        document.getElementById('success-message').style.display = 'none';
+                    }, 5000);
+                }, 2000);
+            }
+        });
+
+        // Clear errors on input
+        document.querySelectorAll('.form-input, .form-textarea, .form-select').forEach(input => {
+            input.addEventListener('input', function() {
+                this.classList.remove('error');
+            });
+        });
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('.faq-icon');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-answer').forEach(a => {
+                if (a !== answer) {
+                    a.classList.remove('active');
+                    a.previousElementSibling.querySelector('.faq-icon').classList.remove('active');
+                }
+            });
+            
+            // Toggle current FAQ
+            answer.classList.toggle('active');
+            icon.classList.toggle('active');
+        }
+
+        // Live Chat
+        function openLiveChat() {
+            alert('Live chat would open here. In production, this would connect to a chat service like Intercom, Zendesk, or similar.');
+        }
+
+        // Smooth scroll to contact form
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

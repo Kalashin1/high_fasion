@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | MAISON Luxury Fashion</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        'luxury-black': '#1a1a1a',
+                        'luxury-gray': '#f4f4f4',
+                        'gold-accent': '#D4AF37',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fff; }
+        ::-webkit-scrollbar-thumb { background: #1a1a1a; }
+        
+        /* Mobile Menu Transition */
+        #mobile-menu {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .menu-item {
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.3s ease;
+        }
+        
+        #mobile-menu.active .menu-item {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        #mobile-menu.active .menu-item:nth-child(1) { transition-delay: 0.1s; }
+        #mobile-menu.active .menu-item:nth-child(2) { transition-delay: 0.15s; }
+        #mobile-menu.active .menu-item:nth-child(3) { transition-delay: 0.2s; }
+        #mobile-menu.active .menu-item:nth-child(4) { transition-delay: 0.25s; }
+        #mobile-menu.active .menu-item:nth-child(5) { transition-delay: 0.3s; }
+
+        /* Form Input Styling */
+        .form-input {
+            width: 100%;
+            border: 1px solid #e5e5e5;
+            padding: 14px 16px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        
+        .form-input:focus {
+            border-color: #1a1a1a;
+            outline: none;
+            box-shadow: 0 0 0 1px #1a1a1a;
+        }
+        
+        .form-input.error {
+            border-color: #dc2626;
+        }
+
+        /* Social Login Buttons */
+        .social-btn {
+            transition: all 0.2s;
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Checkbox Styling */
+        .custom-checkbox {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        /* Error Message */
+        .error-message {
+            color: #dc2626;
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+        
+        .form-input.error + .error-message {
+            display: block;
+        }
+
+        /* Alert Box */
+        .alert-box {
+            padding: 12px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            display: none;
+        }
+        
+        .alert-error {
+            background-color: #FEE2E2;
+            color: #DC2626;
+            border: 1px solid #FCA5A5;
+        }
+        
+        .alert-success {
+            background-color: #D1FAE5;
+            color: #059669;
+            border: 1px solid #6EE7B7;
+        }
+
+        /* Loading State */
+        .loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* Forgot Password Modal */
+        #forgot-modal {
+            transition: opacity 0.3s ease;
+        }
+        
+        #forgot-modal.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        #forgot-modal:not(.hidden) {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="font-sans text-luxury-black antialiased bg-white">
+
+    <!-- NAVIGATION (Simplified for Auth Pages) -->
+    <nav class="fixed w-full z-50 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="index.html" class="font-serif text-2xl tracking-widest uppercase font-semibold">
+                    Maison
+                </a>
+                <div class="flex items-center space-x-4">
+                    <span class="text-xs text-gray-500 hidden sm:inline">New to Maison?</span>
+                    <a href="register.html" class="text-xs font-bold tracking-widest uppercase text-luxury-black hover:text-gray-600">
+                        Create Account
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- LOGIN SECTION -->
+    <section class="pt-24 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left: Branding & Welcome -->
+                <div class="hidden lg:block">
+                    <div class="max-w-lg">
+                        <h1 class="font-serif text-5xl md:text-6xl text-luxury-black mb-6 leading-tight">
+                            Welcome <br />
+                            <span class="italic">Back</span>
+                        </h1>
+                        <p class="font-sans text-gray-600 text-lg leading-relaxed mb-8 font-light">
+                            Sign in to access your account, track orders, manage your wishlist, and enjoy exclusive member benefits.
+                        </p>
+
+                        <!-- Member Benefits -->
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-luxury-black text-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="ph ph-bag text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold mb-1">Order History</h3>
+                                    <p class="text-sm text-gray-500 font-light">Track all your past and current orders</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-luxury-black text-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="ph ph-heart text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold mb-1">Saved Wishlist</h3>
+                                    <p class="text-sm text-gray-500 font-light">Access your favorite items anytime</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-luxury-black text-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="ph ph-tag text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold mb-1">Exclusive Offers</h3>
+                                    <p class="text-sm text-gray-500 font-light">Member-only sales and early access</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-luxury-black text-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="ph ph-user-circle text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold mb-1">Personalized Experience</h3>
+                                    <p class="text-sm text-gray-500 font-light">Tailored recommendations just for you</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Guest Checkout Option -->
+                        <div class="mt-12 p-6 bg-luxury-gray border-l-4 border-luxury-black">
+                            <p class="font-serif text-lg mb-2">Prefer to shop as a guest?</p>
+                            <p class="text-sm text-gray-500 font-light mb-4">
+                                You can checkout without creating an account, but you'll miss out on member benefits.
+                            </p>
+                            <a href="checkout.html" class="inline-flex items-center text-xs font-bold tracking-widest uppercase text-luxury-black hover:text-gray-600">
+                                Continue as Guest <i class="ph ph-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Login Form -->
+                <div class="lg:col-span-1">
+                    <div class="max-w-md mx-auto lg:ml-auto">
+                        
+                        <!-- Page Title (Mobile) -->
+                        <div class="lg:hidden text-center mb-8">
+                            <h1 class="font-serif text-4xl text-luxury-black mb-2">Welcome Back</h1>
+                            <p class="text-gray-500 font-light">Sign in to your account</p>
+                        </div>
+
+                        <!-- Alert Messages -->
+                        <div id="alert-box" class="alert-box mb-6">
+                            <i id="alert-icon" class="ph ph-info mr-2"></i>
+                            <span id="alert-message"></span>
+                        </div>
+
+                        <!-- Form -->
+                        <form id="login-form" class="space-y-6">
+                            
+                            <!-- Social Login -->
+                            <div class="space-y-3">
+                                <button type="button" class="social-btn w-full bg-white border border-gray-300 text-luxury-black py-4 flex items-center justify-center space-x-3 rounded hover:border-luxury-black transition-all">
+                                    <i class="ph ph-google-logo text-xl"></i>
+                                    <span class="text-sm font-semibold">Continue with Google</span>
+                                </button>
+                                <button type="button" class="social-btn w-full bg-black text-white py-4 flex items-center justify-center space-x-3 rounded hover:bg-gray-800 transition-all">
+                                    <i class="ph ph-apple-logo text-xl"></i>
+                                    <span class="text-sm font-semibold">Continue with Apple</span>
+                                </button>
+                                <button type="button" class="social-btn w-full bg-[#1877F2] text-white py-4 flex items-center justify-center space-x-3 rounded hover:bg-blue-700 transition-all">
+                                    <i class="ph ph-facebook-logo text-xl"></i>
+                                    <span class="text-sm font-semibold">Continue with Facebook</span>
+                                </button>
+                            </div>
+
+                            <!-- Divider -->
+                            <div class="relative my-8">
+                                <div class="absolute inset-0 flex items-center">
+                                    <div class="w-full border-t border-gray-300"></div>
+                                </div>
+                                <div class="relative flex justify-center text-sm">
+                                    <span class="px-4 bg-white text-gray-500">OR SIGN IN WITH EMAIL</span>
+                                </div>
+                            </div>
+
+                            <!-- Email -->
+                            <div>
+                                <label for="email" class="text-xs font-bold tracking-widest uppercase text-gray-500 block mb-2">Email Address</label>
+                                <input type="email" id="email" class="form-input" placeholder="your@email.com">
+                                <p class="error-message">Please enter a valid email address</p>
+                            </div>
+
+                            <!-- Password -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label for="password" class="text-xs font-bold tracking-widest uppercase text-gray-500">Password</label>
+                                    <button type="button" onclick="openForgotModal()" class="text-xs text-gray-500 hover:text-luxury-black underline">
+                                        Forgot Password?
+                                    </button>
+                                </div>
+                                <div class="relative">
+                                    <input type="password" id="password" class="form-input pr-12" placeholder="Enter your password">
+                                    <button type="button" onclick="togglePassword('password')" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-luxury-black">
+                                        <i class="ph ph-eye text-lg"></i>
+                                    </button>
+                                </div>
+                                <p class="error-message">Password is required</p>
+                            </div>
+
+                            <!-- Remember Me -->
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" id="remember" class="custom-checkbox">
+                                    <label for="remember" class="text-sm text-gray-600 font-light">
+                                        Remember me
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" id="submit-btn" class="w-full bg-luxury-black text-white py-4 text-xs font-bold tracking-widest uppercase hover:bg-gray-800 transition-colors">
+                                Sign In
+                            </button>
+
+                            <!-- Register Link -->
+                            <p class="text-center text-sm text-gray-500">
+                                Don't have an account? 
+                                <a href="register.html" class="font-bold text-luxury-black hover:underline">Create One</a>
+                            </p>
+
+                        </form>
+
+                        <!-- Trust Badges -->
+                        <div class="mt-8 pt-8 border-t border-gray-200">
+                            <div class="flex items-center justify-center space-x-6 text-gray-400">
+                                <div class="flex items-center space-x-2">
+                                    <i class="ph ph-lock-key text-lg"></i>
+                                    <span class="text-xs">Secure Login</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <i class="ph ph-shield-check text-lg"></i>
+                                    <span class="text-xs">Protected</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <i class="ph ph-credit-card text-lg"></i>
+                                    <span class="text-xs">Encrypted</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FORGOT PASSWORD MODAL -->
+    <div id="forgot-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md">
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center p-6 border-b border-gray-200">
+                <h2 class="font-serif text-2xl">Reset Password</h2>
+                <button onclick="closeForgotModal()" class="text-gray-400 hover:text-luxury-black transition-colors">
+                    <i class="ph ph-x text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-6">
+                <p class="text-sm text-gray-600 font-light mb-6">
+                    Enter your email address and we'll send you a link to reset your password.
+                </p>
+                
+                <form id="forgot-form">
+                    <div class="mb-6">
+                        <label for="forgot-email" class="text-xs font-bold tracking-widest uppercase text-gray-500 block mb-2">Email Address</label>
+                        <input type="email" id="forgot-email" class="form-input" placeholder="your@email.com">
+                        <p class="error-message">Please enter a valid email address</p>
+                    </div>
+                    
+                    <div id="forgot-success" class="alert-box alert-success mb-6">
+                        <i class="ph ph-check-circle mr-2"></i>
+                        Password reset link sent! Check your email.
+                    </div>
+                    
+                    <button type="submit" id="forgot-btn" class="w-full bg-luxury-black text-white py-4 text-xs font-bold tracking-widest uppercase hover:bg-gray-800 transition-colors">
+                        Send Reset Link
+                    </button>
+                </form>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-6 border-t border-gray-200 bg-luxury-gray">
+                <button onclick="closeForgotModal()" class="w-full text-sm text-gray-500 hover:text-luxury-black transition-colors">
+                    Back to Sign In
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BRAND VALUES -->
+    <section class="py-16 bg-luxury-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <i class="ph ph-leaf text-3xl text-luxury-black mb-3"></i>
+                    <h3 class="text-sm font-semibold mb-1">Sustainable</h3>
+                    <p class="text-xs text-gray-500">Ethically sourced materials</p>
+                </div>
+                <div class="text-center">
+                    <i class="ph ph-hand-heart text-3xl text-luxury-black mb-3"></i>
+                    <h3 class="text-sm font-semibold mb-1">Artisan Crafted</h3>
+                    <p class="text-xs text-gray-500">Made by skilled artisans</p>
+                </div>
+                <div class="text-center">
+                    <i class="ph ph-globe text-3xl text-luxury-black mb-3"></i>
+                    <h3 class="text-sm font-semibold mb-1">Worldwide Shipping</h3>
+                    <p class="text-xs text-gray-500">Delivery to 50+ countries</p>
+                </div>
+                <div class="text-center">
+                    <i class="ph ph-headset text-3xl text-luxury-black mb-3"></i>
+                    <h3 class="text-sm font-semibold mb-1">24/7 Support</h3>
+                    <p class="text-xs text-gray-500">Dedicated customer care</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (Simplified) -->
+    <footer class="bg-luxury-black text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <a href="#" class="font-serif text-xl tracking-widest uppercase font-semibold mb-4 block">Maison</a>
+                    <p class="text-gray-400 text-sm font-light">
+                        Redefining modern luxury through timeless design.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-4 text-gray-500">Help</h4>
+                    <ul class="space-y-2 text-sm font-light text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Shipping</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Returns</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-4 text-gray-500">Legal</h4>
+                    <ul class="space-y-2 text-sm font-light text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-4 text-gray-500">Contact</h4>
+                    <ul class="space-y-2 text-sm font-light text-gray-300">
+                        <li>concierge@maison.com</li>
+                        <li>+33 1 23 45 67 89</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-gray-500 font-light">&copy; 2024 Maison Fashion House. All rights reserved.</p>
+                <div class="flex items-center space-x-4 text-gray-500 text-xl">
+                    <i class="ph ph-credit-card"></i>
+                    <i class="ph ph-paypal-logo"></i>
+                    <i class="ph ph-apple-logo"></i>
+                    <i class="ph ph-google-logo"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('login-form');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const submitBtn = document.getElementById('submit-btn');
+            const alertBox = document.getElementById('alert-box');
+            const alertIcon = document.getElementById('alert-icon');
+            const alertMessage = document.getElementById('alert-message');
+
+            // Check for URL parameters (e.g., after registration)
+            const urlParams = new URLSearchParams(window.location.search);
+            const registered = urlParams.get('registered');
+            const resetSent = urlParams.get('reset');
+            
+            if (registered === 'true') {
+                showAlert('success', 'Account created successfully! Please sign in.');
+            }
+            
+            if (resetSent === 'true') {
+                showAlert('success', 'Password reset link sent! Check your email.');
+            }
+
+            // Toggle Password Visibility
+            function togglePassword(inputId) {
+                const input = document.getElementById(inputId);
+                const button = input.nextElementSibling.querySelector('i');
+                
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    button.classList.remove('ph-eye');
+                    button.classList.add('ph-eye-slash');
+                } else {
+                    input.type = 'password';
+                    button.classList.remove('ph-eye-slash');
+                    button.classList.add('ph-eye');
+                }
+            }
+
+            // Validate Email
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+
+            // Validate Individual Field
+            function validateField(input, condition) {
+                if (condition) {
+                    input.classList.remove('error');
+                    return true;
+                } else {
+                    input.classList.add('error');
+                    return false;
+                }
+            }
+
+            // Show Alert
+            function showAlert(type, message) {
+                alertBox.className = 'alert-box mb-6';
+                alertBox.style.display = 'block';
+                
+                if (type === 'error') {
+                    alertBox.classList.add('alert-error');
+                    alertIcon.className = 'ph ph-warning-circle mr-2';
+                } else {
+                    alertBox.classList.add('alert-success');
+                    alertIcon.className = 'ph ph-check-circle mr-2';
+                }
+                
+                alertMessage.textContent = message;
+                
+                // Auto-hide after 5 seconds
+                setTimeout(() => {
+                    alertBox.style.display = 'none';
+                }, 5000);
+            }
+
+            // Real-time Validation
+            emailInput.addEventListener('blur', function() {
+                validateField(this, validateEmail(this.value));
+            });
+
+            passwordInput.addEventListener('blur', function() {
+                validateField(this, this.value.trim().length > 0);
+            });
+
+            // Form Submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                let isValid = true;
+
+                // Validate all fields
+                if (!validateField(emailInput, validateEmail(emailInput.value))) {
+                    isValid = false;
+                }
+
+                if (!validateField(passwordInput, passwordInput.value.trim().length > 0)) {
+                    isValid = false;
+                }
+
+                if (isValid) {
+                    // Show loading state
+                    submitBtn.classList.add('loading');
+                    submitBtn.innerHTML = '<i class="ph ph-spinner animate-spin mr-2"></i> Signing In...';
+
+                    // Simulate API call
+                    setTimeout(() => {
+                        // For demo purposes, simulate successful login
+                        // In production, this would validate credentials
+                        
+                        // Show success
+                        showAlert('success', 'Welcome back! Redirecting to your account...');
+                        
+                        // Redirect to account page
+                        setTimeout(() => {
+                            window.location.href = 'account.html';
+                        }, 2000);
+                        
+                        // Reset button
+                        submitBtn.classList.remove('loading');
+                        submitBtn.innerHTML = 'Sign In';
+                        
+                    }, 2000);
+                } else {
+                    // Show error
+                    showAlert('error', 'Please check your credentials and try again.');
+                    
+                    // Reset button
+                    submitBtn.classList.remove('loading');
+                    submitBtn.innerHTML = 'Sign In';
+                    
+                    // Scroll to first error
+                    const firstError = document.querySelector('.form-input.error');
+                    if (firstError) {
+                        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            });
+
+            // Make togglePassword available globally
+            window.togglePassword = togglePassword;
+            window.openForgotModal = openForgotModal;
+            window.closeForgotModal = closeForgotModal;
+        });
+
+        // Forgot Password Modal
+        function openForgotModal() {
+            const modal = document.getElementById('forgot-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeForgotModal() {
+            const modal = document.getElementById('forgot-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+            
+            // Reset form
+            document.getElementById('forgot-form').reset();
+            document.getElementById('forgot-success').style.display = 'none';
+        }
+
+        // Forgot Password Form
+        document.getElementById('forgot-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const emailInput = document.getElementById('forgot-email');
+            const forgotBtn = document.getElementById('forgot-btn');
+            const successMessage = document.getElementById('forgot-success');
+            
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!emailRegex.test(emailInput.value)) {
+                emailInput.classList.add('error');
+                return;
+            }
+            
+            emailInput.classList.remove('error');
+            
+            // Show loading
+            forgotBtn.classList.add('loading');
+            forgotBtn.innerHTML = '<i class="ph ph-spinner animate-spin mr-2"></i> Sending...';
+            
+            // Simulate API call
+            setTimeout(() => {
+                successMessage.style.display = 'block';
+                forgotBtn.classList.remove('loading');
+                forgotBtn.innerHTML = 'Send Reset Link';
+                
+                // Hide success after 5 seconds
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                    closeForgotModal();
+                }, 3000);
+            }, 1500);
+        });
+
+        // Close modal on outside click
+        document.getElementById('forgot-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeForgotModal();
+            }
+        });
+
+        // Close modal on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeForgotModal();
+            }
+        });
+    </script>
+</body>
+</html>

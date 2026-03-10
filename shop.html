@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | MAISON Luxury Fashion</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        'luxury-black': '#1a1a1a',
+                        'luxury-gray': '#f4f4f4',
+                        'gold-accent': '#D4AF37',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fff; }
+        ::-webkit-scrollbar-thumb { background: #1a1a1a; }
+        
+        /* Custom Checkbox Styling */
+        .filter-checkbox:checked + label {
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+        
+        /* Range Slider Styling */
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 2px;
+            background: #e5e5e5;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #1a1a1a;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        /* Wishlist Heart Animation */
+        .wishlist-btn.active i {
+            color: #1a1a1a;
+        }
+        
+        /* Mobile Filter Drawer */
+        #filter-drawer {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        /* Mobile Menu Transition */
+        #mobile-menu {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Menu Item Stagger Animation */
+        .menu-item {
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.3s ease;
+        }
+
+        #mobile-menu.active .menu-item {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        #mobile-menu.active .menu-item:nth-child(1) { transition-delay: 0.1s; }
+        #mobile-menu.active .menu-item:nth-child(2) { transition-delay: 0.15s; }
+        #mobile-menu.active .menu-item:nth-child(3) { transition-delay: 0.2s; }
+        #mobile-menu.active .menu-item:nth-child(4) { transition-delay: 0.25s; }
+        #mobile-menu.active .menu-item:nth-child(5) { transition-delay: 0.3s; }
+    </style>
+</head>
+<body class="font-sans text-luxury-black antialiased bg-white">
+
+    <!-- NAVIGATION (Same as Homepage) -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Left: Hamburger (Mobile Only) -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-luxury-black hover:text-gray-600 focus:outline-none p-2" aria-label="Open menu">
+                        <i class="ph ph-list text-2xl"></i>
+                    </button>
+                </div>
+
+                <!-- Center: Logo -->
+                <div class="flex-shrink-0 flex items-center justify-center w-full md:w-auto absolute md:relative left-0 right-0 pointer-events-none md:pointer-events-auto">
+                    <a href="#" class="font-serif text-3xl tracking-widest uppercase font-semibold pointer-events-auto">
+                        Maison
+                    </a>
+                </div>
+
+                <!-- Right: Desktop Menu & Icons -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <div class="flex space-x-8 text-xs font-bold tracking-widest uppercase">
+                        <a href="#" class="hover:text-gray-500 transition-colors duration-300">New Arrivals</a>
+                        <a href="#" class="hover:text-gray-500 transition-colors duration-300">Ready to Wear</a>
+                        <a href="#" class="hover:text-gray-500 transition-colors duration-300">Accessories</a>
+                        <a href="#" class="hover:text-gray-500 transition-colors duration-300">Editorial</a>
+                    </div>
+                </div>
+
+                <!-- Right: Utility Icons -->
+                <div class="flex items-center space-x-6">
+                    <button class="text-luxury-black hover:text-gray-600 transition">
+                        <i class="ph ph-magnifying-glass text-xl"></i>
+                    </button>
+                    <button class="text-luxury-black hover:text-gray-600 transition hidden sm:block">
+                        <i class="ph ph-user text-xl"></i>
+                    </button>
+                    <button class="text-luxury-black hover:text-gray-600 transition relative">
+                        <i class="ph ph-shopping-bag text-xl"></i>
+                        <span class="absolute -top-1 -right-2 bg-luxury-black text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden" aria-hidden="true"></div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="fixed inset-y-0 left-0 w-80 bg-white z-50 transform -translate-x-full md:hidden flex flex-col h-screen">
+            <!-- Menu Header -->
+            <div class="flex justify-between items-center p-6 border-b border-gray-100">
+                <span class="font-serif text-2xl tracking-widest uppercase">Maison</span>
+                <button id="close-menu-btn" class="text-luxury-black hover:text-gray-600 p-2" aria-label="Close menu">
+                    <i class="ph ph-x text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Menu Links -->
+            <div class="flex-1 overflow-y-auto py-8 bg-gray-50">
+                <nav class="flex flex-col space-y-2 px-6">
+                    <a href="#" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">New Arrivals</a>
+                    <a href="#" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Ready to Wear</a>
+                    <a href="#" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Accessories</a>
+                    <a href="#" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Editorial</a>
+                    <a href="#" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Account</a>
+                </nav>
+            </div>
+            
+            <!-- Menu Footer -->
+            <div class="p-6 border-t border-gray-100">
+                <div class="flex items-center space-x-4 mb-4">
+                    <button class="text-luxury-black hover:text-gray-600 transition">
+                        <i class="ph ph-magnifying-glass text-xl"></i>
+                    </button>
+                    <button class="text-luxury-black hover:text-gray-600 transition">
+                        <i class="ph ph-user text-xl"></i>
+                    </button>
+                    <button class="text-luxury-black hover:text-gray-600 transition relative">
+                        <i class="ph ph-shopping-bag text-xl"></i>
+                        <span class="absolute -top-1 -right-2 bg-luxury-black text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+                <p class="text-xs text-gray-400">© 2024 Maison Fashion House</p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <header class="pt-32 pb-12 bg-luxury-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <span class="text-xs font-bold tracking-[0.2em] uppercase text-gray-400 mb-3 block">Our Collection</span>
+                <h1 class="font-serif text-5xl md:text-6xl text-luxury-black mb-4">Shop All</h1>
+                <p class="font-sans text-gray-500 max-w-2xl mx-auto font-light">
+                    Discover timeless pieces crafted with precision and designed for the modern individual.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN SHOP SECTION -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-8">
+                
+                <!-- FILTER SIDEBAR (Desktop) -->
+                <aside class="hidden lg:block w-64 flex-shrink-0">
+                    <div class="sticky top-24 space-y-8">
+                        
+                        <!-- Filter Header -->
+                        <div class="flex justify-between items-center pb-4 border-b border-gray-200">
+                            <h3 class="font-serif text-xl">Filters</h3>
+                            <button class="text-xs font-bold tracking-widest uppercase text-gray-400 hover:text-luxury-black">Clear All</button>
+                        </div>
+
+                        <!-- Price Range -->
+                        <div>
+                            <h4 class="text-xs font-bold tracking-widest uppercase mb-4 text-gray-500">Price Range</h4>
+                            <div class="mb-4">
+                                <input type="range" min="0" max="2000" value="1000" class="mb-2">
+                                <div class="flex justify-between text-sm text-gray-600">
+                                    <span>$0</span>
+                                    <span>$2,000+</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <input type="number" placeholder="Min" class="w-full border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:border-luxury-black">
+                                <span class="text-gray-400">-</span>
+                                <input type="number" placeholder="Max" class="w-full border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:border-luxury-black">
+                            </div>
+                        </div>
+
+                        <!-- Category/Type -->
+                        <div>
+                            <h4 class="text-xs font-bold tracking-widest uppercase mb-4 text-gray-500">Category</h4>
+                            <div class="space-y-3">
+                                <label class="flex items-center space-x-3 cursor-pointer group">
+                                    <input type="checkbox" class="filter-checkbox w-4 h-4 border-gray-300 focus:ring-luxury-black">
+                                    <span class="text-sm text-gray-600 group-hover:text-luxury-black transition-colors">Ready to Wear</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer group">
+                                    <input type="checkbox" class="filter-checkbox w-4 h-4 border-gray-300 focus:ring-luxury-black">
+                                    <span class="text-sm text-gray-600 group-hover:text-luxury-black transition-colors">Outerwear</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer group">
+                                    <input type="checkbox" class="filter-checkbox w-4 h-4 border-gray-300 focus:ring-luxury-black">
+                                    <span class="text-sm text-gray-600 group-hover:text-luxury-black transition-colors">Footwear</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer group">
+                                    <input type="checkbox" class="filter-checkbox w-4 h-4 border-gray-300 focus:ring-luxury-black">
+                                    <span class="text-sm text-gray-600 group-hover:text-luxury-black transition-colors">Accessories</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer group">
+                                    <input type="checkbox" class="filter-checkbox w-4 h-4 border-gray-300 focus:ring-luxury-black">
+                                    <span class="text-sm text-gray-600 group-hover:text-luxury-black transition-colors">Jewelry</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Gender -->
+                        <div>
+                            <h4 class="text-xs font-bold tracking-widest uppercase mb-4 text-gray-500">Gender</h4>
+                            <div class="space-y-3">
+                                <label class="flex items-center space-x-3 cursor-pointer group">
+                                    <input type="checkbox" class="filter-checkbox w-4 h-4 border-gray-300 focus:ring-luxury-black">
+                                    <span class="text-sm text-gray-600 group-hover:text-luxury-black transition-colors">Women</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer group">
+                                    <input type="checkbox" class="filter-checkbox w-4 h-4 border-gray-300 focus:ring-luxury-black">
+                                    <span class="text-sm text-gray-600 group-hover:text-luxury-black transition-colors">Men</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer group">
+                                    <input type="checkbox" class="filter-checkbox w-4 h-4 border-gray-300 focus:ring-luxury-black">
+                                    <span class="text-sm text-gray-600 group-hover:text-luxury-black transition-colors">Unisex</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Size -->
+                        <div>
+                            <h4 class="text-xs font-bold tracking-widest uppercase mb-4 text-gray-500">Size</h4>
+                            <div class="grid grid-cols-4 gap-2">
+                                <button class="border border-gray-300 px-2 py-2 text-xs hover:border-luxury-black hover:bg-luxury-black hover:text-white transition-all">XS</button>
+                                <button class="border border-gray-300 px-2 py-2 text-xs hover:border-luxury-black hover:bg-luxury-black hover:text-white transition-all">S</button>
+                                <button class="border border-gray-300 px-2 py-2 text-xs hover:border-luxury-black hover:bg-luxury-black hover:text-white transition-all">M</button>
+                                <button class="border border-gray-300 px-2 py-2 text-xs hover:border-luxury-black hover:bg-luxury-black hover:text-white transition-all">L</button>
+                                <button class="border border-gray-300 px-2 py-2 text-xs hover:border-luxury-black hover:bg-luxury-black hover:text-white transition-all">XL</button>
+                                <button class="border border-gray-300 px-2 py-2 text-xs hover:border-luxury-black hover:bg-luxury-black hover:text-white transition-all">34</button>
+                                <button class="border border-gray-300 px-2 py-2 text-xs hover:border-luxury-black hover:bg-luxury-black hover:text-white transition-all">36</button>
+                                <button class="border border-gray-300 px-2 py-2 text-xs hover:border-luxury-black hover:bg-luxury-black hover:text-white transition-all">38</button>
+                            </div>
+                        </div>
+
+                        <!-- Color -->
+                        <div>
+                            <h4 class="text-xs font-bold tracking-widest uppercase mb-4 text-gray-500">Color</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <button class="w-8 h-8 rounded-full bg-black border-2 border-transparent hover:border-luxury-black"></button>
+                                <button class="w-8 h-8 rounded-full bg-white border-2 border-gray-200 hover:border-luxury-black"></button>
+                                <button class="w-8 h-8 rounded-full bg-gray-800 border-2 border-transparent hover:border-luxury-black"></button>
+                                <button class="w-8 h-8 rounded-full bg-blue-900 border-2 border-transparent hover:border-luxury-black"></button>
+                                <button class="w-8 h-8 rounded-full bg-red-900 border-2 border-transparent hover:border-luxury-black"></button>
+                                <button class="w-8 h-8 rounded-full bg-green-900 border-2 border-transparent hover:border-luxury-black"></button>
+                                <button class="w-8 h-8 rounded-full bg-yellow-900 border-2 border-transparent hover:border-luxury-black"></button>
+                            </div>
+                        </div>
+
+                    </div>
+                </aside>
+
+                <!-- PRODUCT GRID -->
+                <main class="flex-1">
+                    
+                    <!-- Toolbar -->
+                    <div class="flex flex-col sm:flex-row justify-between items-center mb-8 pb-4 border-b border-gray-200 gap-4">
+                        <p class="text-sm text-gray-500">
+                            Showing <span class="font-semibold text-luxury-black">1-12</span> of <span class="font-semibold text-luxury-black">156</span> products
+                        </p>
+                        
+                        <div class="flex items-center space-x-4">
+                            <!-- Mobile Filter Button -->
+                            <button id="mobile-filter-btn" class="lg:hidden flex items-center space-x-2 text-sm font-bold tracking-widest uppercase border border-gray-300 px-4 py-2 hover:border-luxury-black transition-colors">
+                                <i class="ph ph-faders"></i>
+                                <span>Filters</span>
+                            </button>
+                            
+                            <!-- Sort Dropdown -->
+                            <select class="text-sm border-none bg-transparent font-semibold text-luxury-black focus:outline-none cursor-pointer">
+                                <option>Sort by: Featured</option>
+                                <option>Price: Low to High</option>
+                                <option>Price: High to Low</option>
+                                <option>Newest Arrivals</option>
+                                <option>Best Sellers</option>
+                            </select>
+                            
+                            <!-- View Toggle -->
+                            <div class="hidden sm:flex items-center space-x-2">
+                                <button class="p-2 hover:bg-gray-100 transition-colors">
+                                    <i class="ph ph-squares-four text-lg"></i>
+                                </button>
+                                <button class="p-2 bg-gray-100 transition-colors">
+                                    <i class="ph ph-list text-lg"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+                        
+                        <!-- Product Card 1 -->
+                        <div class="group">
+                            <div class="relative aspect-[3/4] overflow-hidden bg-gray-100 mb-4">
+                                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000&auto=format&fit=crop" 
+                                     alt="Silk Blouse" 
+                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                
+                                <!-- Wishlist Button -->
+                                <button class="wishlist-btn absolute top-3 right-3 w-10 h-10 bg-white/90 backdrop-blur-sm flex items-center justify-center hover:bg-white transition-colors">
+                                    <i class="ph ph-heart text-lg text-gray-400 hover:text-luxury-black transition-colors"></i>
+                                </button>
+                                
+                                <!-- Quick Add -->
+                                <button class="absolute bottom-0 left-0 w-full bg-luxury-black text-white text-xs font-bold uppercase tracking-widest py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                                    Add to Bag
+                                </button>
+                                
+                                <!-- Badge -->
+                                <span class="absolute top-3 left-3 bg-luxury-black text-white px-2 py-1 text-[10px] font-bold tracking-widest uppercase">New</span>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Studio</p>
+                                <h3 class="font-serif text-lg text-luxury-black mb-1">The Silk Blouse</h3>
+                                <p class="text-sm font-medium text-luxury-black">$450.00</p>
+                            </div>
+                        </div>
+
+                        <!-- Product Card 2 -->
+                        <div class="group">
+                            <div class="relative aspect-[3/4] overflow-hidden bg-gray-100 mb-4">
+                                <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?q=80&w=1000&auto=format&fit=crop" 
+                                     alt="Velvet Dress" 
+                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                <button class="wishlist-btn absolute top-3 right-3 w-10 h-10 bg-white/90 backdrop-blur-sm flex items-center justify-center hover:bg-white transition-colors">
+                                    <i class="ph ph-heart text-lg text-gray-400 hover:text-luxury-black transition-colors"></i>
+                                </button>
+                                <button class="absolute bottom-0 left-0 w-full bg-luxury-black text-white text-xs font-bold uppercase tracking-widest py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                                    Add to Bag
+                                </button>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Studio</p>
+                                <h3 class="font-serif text-lg text-luxury-black mb-1">Midnight Velvet Dress</h3>
+                                <p class="text-sm font-medium text-luxury-black">$890.00</p>
+                            </div>
+                        </div>
+
+                        <!-- Product Card 3 -->
+                        <div class="group">
+                            <div class="relative aspect-[3/4] overflow-hidden bg-gray-100 mb-4">
+                                <img src="https://images.unsplash.com/photo-1551488852-080175d27593?q=80&w=1000&auto=format&fit=crop" 
+                                     alt="Wool Coat" 
+                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                <button class="wishlist-btn absolute top-3 right-3 w-10 h-10 bg-white/90 backdrop-blur-sm flex items-center justify-center hover:bg-white transition-colors">
+                                    <i class="ph ph-heart text-lg text-gray-400 hover:text-luxury-black transition-colors"></i>
+                                </button>
+                                <button class="absolute bottom-0 left-0 w-full bg-luxury-black text-white text-xs font-bold uppercase tracking-widest py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                                    Add to Bag
+                                </button>
+                                <span class="absolute top-3 left-3 bg-luxury-black text-white px-2 py-1 text-[10px] font-bold tracking-widest uppercase">Bestseller</span>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Outerwear</p>
+                                <h3 class="font-serif text-lg text-luxury-black mb-1">Structured Wool Coat</h3>
+                                <p class="text-sm font-medium text-luxury-black">$1,200.00</p>
+                            </div>
+                        </div>
+
+                        <!-- Product Card 4 -->
+                        <div class="group">
+                            <div class="relative aspect-[3/4] overflow-hidden bg-gray-100 mb-4">
+                                <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=1000&auto=format&fit=crop" 
+                                     alt="Leather Bag" 
+                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                <button class="wishlist-btn absolute top-3 right-3 w-10 h-10 bg-white/90 backdrop-blur-sm flex items-center justify-center hover:bg-white transition-colors">
+                                    <i class="ph ph-heart text-lg text-gray-400 hover:text-luxury-black transition-colors"></i>
+                                </button>
+                                <button class="absolute bottom-0 left-0 w-full bg-luxury-black text-white text-xs font-bold uppercase tracking-widest py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                                    Add to Bag
+                                </button>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Accessories</p>
+                                <h3 class="font-serif text-lg text-luxury-black mb-1">The Classic Tote</h3>
+                                <p class="text-sm font-medium text-luxury-black">$650.00</p>
+                            </div>
+                        </div>
+
+                        <!-- Product Card 5 -->
+                        <div class="group">
+                            <div class="relative aspect-[3/4] overflow-hidden bg-gray-100 mb-4">
+                                <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?q=80&w=1000&auto=format&fit=crop" 
+                                     alt="Leather Skirt" 
+                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                <button class="wishlist-btn absolute top-3 right-3 w-10 h-10 bg-white/90 backdrop-blur-sm flex items-center justify-center hover:bg-white transition-colors">
+                                    <i class="ph ph-heart text-lg text-gray-400 hover:text-luxury-black transition-colors"></i>
+                                </button>
+                                <button class="absolute bottom-0 left-0 w-full bg-luxury-black text-white text-xs font-bold uppercase tracking-widest py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                                    Add to Bag
+                                </button>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Leather</p>
+                                <h3 class="font-serif text-lg text-luxury-black mb-1">A-Line Leather Skirt</h3>
+                                <p class="text-sm font-medium text-luxury-black">$750.00</p>
+                            </div>
+                        </div>
+
+                        <!-- Product Card 6 -->
+                        <div class="group">
+                            <div class="relative aspect-[3/4] overflow-hidden bg-gray-100 mb-4">
+                                <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=1000&auto=format&fit=crop" 
+                                     alt="Designer Heels" 
+                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                <button class="wishlist-btn absolute top-3 right-3 w-10 h-10 bg-white/90 backdrop-blur-sm flex items-center justify-center hover:bg-white transition-colors">
+                                    <i class="ph ph-heart text-lg text-gray-400 hover:text-luxury-black transition-colors"></i>
+                                </button>
+                                <button class="absolute bottom-0 left-0 w-full bg-luxury-black text-white text-xs font-bold uppercase tracking-widest py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                                    Add to Bag
+                                </button>
+                                <span class="absolute top-3 left-3 bg-luxury-black text-white px-2 py-1 text-[10px] font-bold tracking-widest uppercase">Limited</span>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Footwear</p>
+                                <h3 class="font-serif text-lg text-luxury-black mb-1">Pointed Toe Pumps</h3>
+                                <p class="text-sm font-medium text-luxury-black">$790.00</p>
+                            </div>
+                        </div>
+
+                        <!-- Product Card 7 -->
+                        <div class="group">
+                            <div class="relative aspect-[3/4] overflow-hidden bg-gray-100 mb-4">
+                                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=1000&auto=format&fit=crop" 
+                                     alt="Cashmere Sweater" 
+                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                <button class="wishlist-btn absolute top-3 right-3 w-10 h-10 bg-white/90 backdrop-blur-sm flex items-center justify-center hover:bg-white transition-colors">
+                                    <i class="ph ph-heart text-lg text-gray-400 hover:text-luxury-black transition-colors"></i>
+                                </button>
+                                <button class="absolute bottom-0 left-0 w-full bg-luxury-black text-white text-xs font-bold uppercase tracking-widest py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                                    Add to Bag
+                                </button>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Knitwear</p>
+                                <h3 class="font-serif text-lg text-luxury-black mb-1">Cashmere Crewneck</h3>
+                                <p class="text-sm font-medium text-luxury-black">$520.00</p>
+                            </div>
+                        </div>
+
+                        <!-- Product Card 8 -->
+                        <div class="group">
+                            <div class="relative aspect-[3/4] overflow-hidden bg-gray-100 mb-4">
+                                <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?q=80&w=1000&auto=format&fit=crop" 
+                                     alt="Linen Blazer" 
+                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                <button class="wishlist-btn absolute top-3 right-3 w-10 h-10 bg-white/90 backdrop-blur-sm flex items-center justify-center hover:bg-white transition-colors">
+                                    <i class="ph ph-heart text-lg text-gray-400 hover:text-luxury-black transition-colors"></i>
+                                </button>
+                                <button class="absolute bottom-0 left-0 w-full bg-luxury-black text-white text-xs font-bold uppercase tracking-widest py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                                    Add to Bag
+                                </button>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Tailoring</p>
+                                <h3 class="font-serif text-lg text-luxury-black mb-1">Unstructured Linen Blazer</h3>
+                                <p class="text-sm font-medium text-luxury-black">$700.00</p>
+                            </div>
+                        </div>
+
+                        <!-- Product Card 9 -->
+                        <div class="group">
+                            <div class="relative aspect-[3/4] overflow-hidden bg-gray-100 mb-4">
+                                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=1000&auto=format&fit=crop" 
+                                     alt="Gold Necklace" 
+                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                <button class="wishlist-btn absolute top-3 right-3 w-10 h-10 bg-white/90 backdrop-blur-sm flex items-center justify-center hover:bg-white transition-colors">
+                                    <i class="ph ph-heart text-lg text-gray-400 hover:text-luxury-black transition-colors"></i>
+                                </button>
+                                <button class="absolute bottom-0 left-0 w-full bg-luxury-black text-white text-xs font-bold uppercase tracking-widest py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                                    Add to Bag
+                                </button>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Jewelry</p>
+                                <h3 class="font-serif text-lg text-luxury-black mb-1">18K Gold Chain Necklace</h3>
+                                <p class="text-sm font-medium text-luxury-black">$1,450.00</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="flex justify-center items-center space-x-2 mb-20">
+                        <button class="w-10 h-10 flex items-center justify-center border border-gray-300 hover:border-luxury-black hover:bg-luxury-black hover:text-white transition-all">
+                            <i class="ph ph-caret-left"></i>
+                        </button>
+                        <button class="w-10 h-10 flex items-center justify-center bg-luxury-black text-white border border-luxury-black">1</button>
+                        <button class="w-10 h-10 flex items-center justify-center border border-gray-300 hover:border-luxury-black hover:bg-luxury-black hover:text-white transition-all">2</button>
+                        <button class="w-10 h-10 flex items-center justify-center border border-gray-300 hover:border-luxury-black hover:bg-luxury-black hover:text-white transition-all">3</button>
+                        <span class="text-gray-400">...</span>
+                        <button class="w-10 h-10 flex items-center justify-center border border-gray-300 hover:border-luxury-black hover:bg-luxury-black hover:text-white transition-all">12</button>
+                        <button class="w-10 h-10 flex items-center justify-center border border-gray-300 hover:border-luxury-black hover:bg-luxury-black hover:text-white transition-all">
+                            <i class="ph ph-caret-right"></i>
+                        </button>
+                    </div>
+
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- POPULAR PURCHASES SECTION -->
+    <section class="py-20 md:py-32 bg-luxury-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold tracking-[0.2em] uppercase text-gray-400 mb-3 block">Trending Now</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-luxury-black">Popular Purchases</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Popular Item 1 -->
+                <div class="group cursor-pointer">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-white mb-4">
+                        <span class="absolute top-3 left-3 bg-luxury-black text-white px-2 py-1 text-[10px] font-bold tracking-widest uppercase z-10">Hot</span>
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Popular Item" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <button class="absolute bottom-0 left-0 w-full bg-luxury-black text-white text-xs font-bold uppercase tracking-widest py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            Add to Bag
+                        </button>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Studio</p>
+                        <h3 class="font-serif text-lg text-luxury-black mb-1">The Signature Blouse</h3>
+                        <p class="text-sm font-medium text-luxury-black">$450.00</p>
+                    </div>
+                </div>
+
+                <!-- Popular Item 2 -->
+                <div class="group cursor-pointer">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-white mb-4">
+                        <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Popular Item" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <button class="absolute bottom-0 left-0 w-full bg-luxury-black text-white text-xs font-bold uppercase tracking-widest py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            Add to Bag
+                        </button>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Studio</p>
+                        <h3 class="font-serif text-lg text-luxury-black mb-1">Evening Slip Dress</h3>
+                        <p class="text-sm font-medium text-luxury-black">$680.00</p>
+                    </div>
+                </div>
+
+                <!-- Popular Item 3 -->
+                <div class="group cursor-pointer">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-white mb-4">
+                        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Popular Item" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <button class="absolute bottom-0 left-0 w-full bg-luxury-black text-white text-xs font-bold uppercase tracking-widest py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            Add to Bag
+                        </button>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Accessories</p>
+                        <h3 class="font-serif text-lg text-luxury-black mb-1">Mini Crossbody Bag</h3>
+                        <p class="text-sm font-medium text-luxury-black">$520.00</p>
+                    </div>
+                </div>
+
+                <!-- Popular Item 4 -->
+                <div class="group cursor-pointer">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-white mb-4">
+                        <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Popular Item" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <button class="absolute bottom-0 left-0 w-full bg-luxury-black text-white text-xs font-bold uppercase tracking-widest py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            Add to Bag
+                        </button>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Footwear</p>
+                        <h3 class="font-serif text-lg text-luxury-black mb-1">Leather Ankle Boots</h3>
+                        <p class="text-sm font-medium text-luxury-black">$890.00</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- DISCOUNTED ITEMS SECTION -->
+    <section class="py-20 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold tracking-[0.2em] uppercase text-luxury-black mb-3 block bg-gray-100 inline-block px-3 py-1">Exclusive Offer</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-luxury-black mb-6">Special Offers</h2>
+                <p class="font-sans text-gray-500 max-w-2xl mx-auto font-light">
+                    Selected pieces from past seasons at exceptional value. Limited quantities available.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Discount Item 1 -->
+                <div class="group cursor-pointer">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-gray-100 mb-4">
+                        <span class="absolute top-3 left-3 bg-luxury-black text-white px-3 py-1 text-[10px] font-bold tracking-widest uppercase z-10">-30%</span>
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Discount Item" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <button class="absolute bottom-0 left-0 w-full bg-luxury-black text-white text-xs font-bold uppercase tracking-widest py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            Add to Bag
+                        </button>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Knitwear</p>
+                        <h3 class="font-serif text-lg text-luxury-black mb-1">Merino Wool Cardigan</h3>
+                        <div class="flex items-center justify-center gap-2">
+                            <p class="text-sm font-medium text-luxury-black">$385.00</p>
+                            <p class="text-xs text-gray-400 line-through">$550.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Discount Item 2 -->
+                <div class="group cursor-pointer">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-gray-100 mb-4">
+                        <span class="absolute top-3 left-3 bg-luxury-black text-white px-3 py-1 text-[10px] font-bold tracking-widest uppercase z-10">-40%</span>
+                        <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Discount Item" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <button class="absolute bottom-0 left-0 w-full bg-luxury-black text-white text-xs font-bold uppercase tracking-widest py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            Add to Bag
+                        </button>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Tailoring</p>
+                        <h3 class="font-serif text-lg text-luxury-black mb-1">Pleated Trousers</h3>
+                        <div class="flex items-center justify-center gap-2">
+                            <p class="text-sm font-medium text-luxury-black">$360.00</p>
+                            <p class="text-xs text-gray-400 line-through">$600.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Discount Item 3 -->
+                <div class="group cursor-pointer">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-gray-100 mb-4">
+                        <span class="absolute top-3 left-3 bg-luxury-black text-white px-3 py-1 text-[10px] font-bold tracking-widest uppercase z-10">-25%</span>
+                        <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Discount Item" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <button class="absolute bottom-0 left-0 w-full bg-luxury-black text-white text-xs font-bold uppercase tracking-widest py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            Add to Bag
+                        </button>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Leather</p>
+                        <h3 class="font-serif text-lg text-luxury-black mb-1">Belted Trench Coat</h3>
+                        <div class="flex items-center justify-center gap-2">
+                            <p class="text-sm font-medium text-luxury-black">$900.00</p>
+                            <p class="text-xs text-gray-400 line-through">$1,200.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Discount Item 4 -->
+                <div class="group cursor-pointer">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-gray-100 mb-4">
+                        <span class="absolute top-3 left-3 bg-luxury-black text-white px-3 py-1 text-[10px] font-bold tracking-widest uppercase z-10">-50%</span>
+                        <img src="https://images.unsplash.com/photo-1551488852-080175d27593?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Discount Item" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <button class="absolute bottom-0 left-0 w-full bg-luxury-black text-white text-xs font-bold uppercase tracking-widest py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            Add to Bag
+                        </button>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Outerwear</p>
+                        <h3 class="font-serif text-lg text-luxury-black mb-1">Quilted Jacket</h3>
+                        <div class="flex items-center justify-center gap-2">
+                            <p class="text-sm font-medium text-luxury-black">$475.00</p>
+                            <p class="text-xs text-gray-400 line-through">$950.00</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-16 text-center">
+                <a href="#" class="inline-block bg-luxury-black text-white px-10 py-4 text-xs font-bold tracking-widest uppercase hover:bg-gray-800 transition-all">
+                    Shop All Sale Items
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER SECTION -->
+    <section class="py-24 bg-luxury-black text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="mb-6 flex justify-center">
+                <i class="ph ph-envelope-simple text-4xl text-white/80"></i>
+            </div>
+            <h2 class="font-serif text-4xl md:text-5xl mb-4">Join the Inner Circle</h2>
+            <p class="font-sans text-gray-400 font-light text-lg mb-10 max-w-xl mx-auto">
+                Be the first to access new collections, private sales, and editorial content.
+                <span class="text-white/60 italic">Complimentary shipping on your first order.</span>
+            </p>
+            <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto mb-6">
+                <input type="email" placeholder="Your email address" 
+                       class="w-full bg-transparent border border-white/30 text-white px-6 py-4 focus:outline-none focus:border-white transition-colors placeholder-gray-500 font-sans text-sm tracking-wide">
+                <button type="submit" class="bg-white text-luxury-black px-8 py-4 text-xs font-bold tracking-widest uppercase hover:bg-gray-200 transition-colors whitespace-nowrap">
+                    Subscribe
+                </button>
+            </form>
+            <p class="text-[10px] text-gray-500 uppercase tracking-widest">
+                By subscribing, you agree to our Privacy Policy. Unsubscribe anytime.
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-luxury-black text-white pt-20 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+                <div class="lg:col-span-1">
+                    <a href="#" class="font-serif text-2xl tracking-widest uppercase font-semibold mb-6 block">Maison</a>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">
+                        Redefining modern luxury through timeless design and exceptional craftsmanship.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph ph-instagram-logo text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph ph-facebook-logo text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph ph-pinterest-logo text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph ph-twitter-logo text-xl"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-6 text-gray-500">Shop</h4>
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">New Arrivals</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Clothing</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Shoes</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Accessories</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Sale</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-6 text-gray-500">Client Services</h4>
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Shipping & Returns</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Track Order</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-6 text-gray-500">The House</h4>
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">About Maison</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Sustainability</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Careers</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Press</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-6 text-gray-500">Contact</h4>
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li class="flex items-start space-x-3"><i class="ph ph-map-pin mt-1"></i><span>123 Avenue Montaigne,<br>Paris, France 75008</span></li>
+                        <li class="flex items-center space-x-3"><i class="ph ph-phone"></i><span>+33 1 23 45 67 89</span></li>
+                        <li class="flex items-center space-x-3"><i class="ph ph-envelope"></i><span>concierge@maison.com</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-gray-500 font-light">&copy; 2024 Maison Fashion House. All rights reserved.</p>
+                <div class="flex items-center space-x-4 text-gray-500">
+                    <i class="ph ph-credit-card text-xl"></i>
+                    <span class="text-xs font-light">Secure Payment</span>
+                </div>
+                <div class="flex space-x-6 text-xs text-gray-500 font-light">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Filter Drawer -->
+    <div id="filter-drawer" class="fixed inset-0 bg-black/50 z-50 lg:hidden hidden">
+        <div class="absolute left-0 top-0 h-full w-80 bg-white p-6 overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-serif text-xl">Filters</h3>
+                <button id="close-filter-btn" class="text-luxury-black"><i class="ph ph-x text-2xl"></i></button>
+            </div>
+            <!-- Filter Content (Same as Desktop) -->
+            <div class="space-y-8">
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-4 text-gray-500">Price Range</h4>
+                    <input type="range" min="0" max="2000" value="1000" class="mb-2">
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-4 text-gray-500">Category</h4>
+                    <div class="space-y-3">
+                        <label class="flex items-center space-x-3"><input type="checkbox" class="w-4 h-4"><span class="text-sm">Ready to Wear</span></label>
+                        <label class="flex items-center space-x-3"><input type="checkbox" class="w-4 h-4"><span class="text-sm">Outerwear</span></label>
+                        <label class="flex items-center space-x-3"><input type="checkbox" class="w-4 h-4"><span class="text-sm">Footwear</span></label>
+                        <label class="flex items-center space-x-3"><input type="checkbox" class="w-4 h-4"><span class="text-sm">Accessories</span></label>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-4 text-gray-500">Size</h4>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button class="border border-gray-300 px-2 py-2 text-xs">XS</button>
+                        <button class="border border-gray-300 px-2 py-2 text-xs">S</button>
+                        <button class="border border-gray-300 px-2 py-2 text-xs">M</button>
+                        <button class="border border-gray-300 px-2 py-2 text-xs">L</button>
+                    </div>
+                </div>
+                <button class="w-full bg-luxury-black text-white py-4 text-xs font-bold tracking-widest uppercase">Apply Filters</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Mobile Filter -->
+    <script>
+        const mobileFilterBtn = document.getElementById('mobile-filter-btn');
+        const filterDrawer = document.getElementById('filter-drawer');
+        const closeFilterBtn = document.getElementById('close-filter-btn');
+
+        mobileFilterBtn.addEventListener('click', () => {
+            filterDrawer.classList.remove('hidden');
+        });
+
+        closeFilterBtn.addEventListener('click', () => {
+            filterDrawer.classList.add('hidden');
+        });
+
+        filterDrawer.addEventListener('click', (e) => {
+            if (e.target === filterDrawer) {
+                filterDrawer.classList.add('hidden');
+            }
+        });
+
+        // Wishlist Toggle
+        document.querySelectorAll('.wishlist-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.classList.toggle('active');
+                const icon = this.querySelector('i');
+                if (this.classList.contains('active')) {
+                    icon.classList.remove('ph-heart');
+                    icon.classList.add('ph-heart-straight');
+                    icon.classList.remove('text-gray-400');
+                    icon.classList.add('text-luxury-black');
+                } else {
+                    icon.classList.remove('ph-heart-straight');
+                    icon.classList.add('ph-heart');
+                    icon.classList.remove('text-luxury-black');
+                    icon.classList.add('text-gray-400');
+                }
+            });
+        });
+    </script>
+
+    <!-- JavaScript for Mobile Menu -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+            const body = document.body;
+
+            // Open menu
+            function openMenu() {
+                mobileMenu.classList.remove('-translate-x-full');
+                mobileMenuOverlay.classList.remove('hidden');
+                mobileMenu.classList.add('active');
+                body.style.overflow = 'hidden'; // Prevent scrolling
+            }
+
+            // Close menu
+            function closeMenu() {
+                mobileMenu.classList.add('-translate-x-full');
+                mobileMenuOverlay.classList.add('hidden');
+                mobileMenu.classList.remove('active');
+                body.style.overflow = ''; // Restore scrolling
+            }
+
+            // Event listeners
+            mobileMenuBtn.addEventListener('click', openMenu);
+            closeMenuBtn.addEventListener('click', closeMenu);
+            mobileMenuOverlay.addEventListener('click', closeMenu);
+
+            // Close on escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && !mobileMenu.classList.contains('-translate-x-full')) {
+                    closeMenu();
+                }
+            });
+
+            // Close menu when clicking on a link
+            const menuLinks = mobileMenu.querySelectorAll('a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+        });
+    </script>
+</body>
+</html>

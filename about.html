@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | MAISON Luxury Fashion</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        'luxury-black': '#1a1a1a',
+                        'luxury-gray': '#f4f4f4',
+                        'gold-accent': '#D4AF37',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fff; }
+        ::-webkit-scrollbar-thumb { background: #1a1a1a; }
+        
+        /* Mobile Menu Transition */
+        #mobile-menu {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .menu-item {
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.3s ease;
+        }
+        
+        #mobile-menu.active .menu-item {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        #mobile-menu.active .menu-item:nth-child(1) { transition-delay: 0.1s; }
+        #mobile-menu.active .menu-item:nth-child(2) { transition-delay: 0.15s; }
+        #mobile-menu.active .menu-item:nth-child(3) { transition-delay: 0.2s; }
+        #mobile-menu.active .menu-item:nth-child(4) { transition-delay: 0.25s; }
+        #mobile-menu.active .menu-item:nth-child(5) { transition-delay: 0.3s; }
+
+        /* Parallax Effect */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Fade In Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Timeline */
+        .timeline-item {
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #1a1a1a;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 12px;
+            width: 2px;
+            height: calc(100% + 32px);
+            background: #e5e5e5;
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        /* Team Card Hover */
+        .team-card {
+            transition: all 0.3s ease;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .team-card:hover .team-image {
+            filter: grayscale(0%);
+        }
+        
+        .team-image {
+            filter: grayscale(100%);
+            transition: filter 0.3s ease;
+        }
+
+        /* Stat Counter */
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body class="font-sans text-luxury-black antialiased bg-white">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-luxury-black hover:text-gray-600 p-2" aria-label="Open menu">
+                        <i class="ph ph-list text-2xl"></i>
+                    </button>
+                </div>
+                <div class="flex-shrink-0 flex items-center justify-center w-full md:w-auto absolute md:relative left-0 right-0 pointer-events-none md:pointer-events-auto">
+                    <a href="index.html" class="font-serif text-3xl tracking-widest uppercase font-semibold pointer-events-auto">Maison</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <div class="flex space-x-8 text-xs font-bold tracking-widest uppercase">
+                        <a href="index.html" class="hover:text-gray-500 transition-colors">Home</a>
+                        <a href="shop.html" class="hover:text-gray-500 transition-colors">Shop</a>
+                        <a href="#" class="text-luxury-black border-b border-luxury-black pb-1">About</a>
+                        <a href="#" class="hover:text-gray-500 transition-colors">Editorial</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <button class="text-luxury-black hover:text-gray-600">
+                        <i class="ph ph-magnifying-glass text-xl"></i>
+                    </button>
+                    <button class="text-luxury-black hover:text-gray-600 hidden sm:block">
+                        <i class="ph ph-user text-xl"></i>
+                    </button>
+                    <button class="text-luxury-black hover:text-gray-600 relative">
+                        <i class="ph ph-shopping-bag text-xl"></i>
+                        <span class="absolute -top-1 -right-2 bg-luxury-black text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden"></div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="fixed inset-y-0 left-0 w-80 bg-white z-50 transform -translate-x-full md:hidden flex flex-col">
+            <div class="flex justify-between items-center p-6 border-b border-gray-100">
+                <span class="font-serif text-2xl tracking-widest uppercase">Maison</span>
+                <button id="close-menu-btn" class="text-luxury-black hover:text-gray-600 p-2" aria-label="Close menu">
+                    <i class="ph ph-x text-2xl"></i>
+                </button>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto py-8">
+                <nav class="flex flex-col space-y-2 px-6">
+                    <a href="index.html" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Home</a>
+                    <a href="shop.html" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Shop</a>
+                    <a href="#" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">About</a>
+                    <a href="#" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Editorial</a>
+                    <a href="account.html" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Account</a>
+                </nav>
+            </div>
+            
+            <div class="p-6 border-t border-gray-100">
+                <div class="flex items-center space-x-4 mb-4">
+                    <button class="text-luxury-black hover:text-gray-600 transition">
+                        <i class="ph ph-magnifying-glass text-xl"></i>
+                    </button>
+                    <button class="text-luxury-black hover:text-gray-600 transition">
+                        <i class="ph ph-user text-xl"></i>
+                    </button>
+                    <button class="text-luxury-black hover:text-gray-600 transition relative">
+                        <i class="ph ph-shopping-bag text-xl"></i>
+                        <span class="absolute -top-1 -right-2 bg-luxury-black text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+                <p class="text-xs text-gray-400">© 2024 Maison Fashion House</p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070&auto=format&fit=crop" 
+                 alt="Maison Atelier" 
+                 class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto fade-in">
+            <span class="text-sm md:text-base tracking-[0.3em] uppercase mb-6 block">Since 1985</span>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl mb-8 leading-tight">
+                The Art of <br />
+                <span class="italic font-light">Timeless Elegance</span>
+            </h1>
+            <p class="font-sans text-lg md:text-xl font-light max-w-2xl mx-auto mb-10 text-white/90">
+                Crafting luxury fashion with passion, precision, and an unwavering commitment to excellence.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#our-story" class="inline-block bg-white text-luxury-black px-8 py-4 text-xs font-bold tracking-widest uppercase hover:bg-gray-100 transition-colors">
+                    Our Story
+                </a>
+                <a href="shop.html" class="inline-block bg-transparent border border-white text-white px-8 py-4 text-xs font-bold tracking-widest uppercase hover:bg-white hover:text-luxury-black transition-colors">
+                    Shop Collection
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white/70">
+            <i class="ph ph-caret-down text-2xl"></i>
+        </div>
+    </header>
+
+    <!-- OUR STORY SECTION -->
+    <section id="our-story" class="py-20 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Image -->
+                <div class="relative fade-in">
+                    <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1974&auto=format&fit=crop" 
+                         alt="Founder in Atelier" 
+                         class="w-full aspect-[4/5] object-cover">
+                    <div class="absolute -bottom-8 -right-8 w-48 h-48 bg-luxury-gray -z-10"></div>
+                </div>
+
+                <!-- Content -->
+                <div class="fade-in">
+                    <span class="text-xs font-bold tracking-[0.2em] uppercase text-gray-400 mb-4 block">Our Story</span>
+                    <h2 class="font-serif text-4xl md:text-5xl text-luxury-black mb-8 leading-tight">
+                        A Legacy of <br />
+                        <span class="italic">Excellence</span>
+                    </h2>
+                    <div class="space-y-6 text-gray-600 font-light leading-relaxed">
+                        <p>
+                            Founded in 1985 by visionary designer Isabelle Moreau, MAISON began as a small atelier in the heart of Paris's 8th arrondissement. What started as a passion for creating timeless, elegant pieces has evolved into a globally recognized luxury fashion house.
+                        </p>
+                        <p>
+                            Our philosophy is simple: create garments that transcend trends, crafted with meticulous attention to detail using the finest materials sourced from around the world. Each piece tells a story of heritage, craftsmanship, and the pursuit of perfection.
+                        </p>
+                        <p>
+                            Today, MAISON continues to honor its roots while embracing innovation. Our collections are still designed in Paris, crafted by skilled artisans who have dedicated their lives to the art of fashion, and worn by individuals who appreciate the value of quality over quantity.
+                        </p>
+                    </div>
+                    <div class="mt-10 flex items-center space-x-4">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Signature_sample.svg/1200px-Signature_sample.svg.png" 
+                             alt="Founder Signature" 
+                             class="h-12 opacity-60">
+                        <div>
+                            <p class="font-serif text-lg text-luxury-black">Isabelle Moreau</p>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest">Founder & Creative Director</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUES SECTION -->
+    <section class="py-20 md:py-32 bg-luxury-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-xs font-bold tracking-[0.2em] uppercase text-gray-400 mb-4 block">Our Values</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-luxury-black mb-6">What We Stand For</h2>
+                <p class="font-sans text-gray-600 max-w-2xl mx-auto font-light">
+                    Guided by principles that have defined luxury for generations, we create with purpose and integrity.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Value 1 -->
+                <div class="bg-white p-8 text-center fade-in">
+                    <div class="w-16 h-16 bg-luxury-black text-white rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ph ph-diamond text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-luxury-black mb-4">Quality</h3>
+                    <p class="text-sm text-gray-600 font-light">
+                        We never compromise on quality. Every stitch, every fabric, every detail is carefully considered and executed to the highest standards.
+                    </p>
+                </div>
+
+                <!-- Value 2 -->
+                <div class="bg-white p-8 text-center fade-in">
+                    <div class="w-16 h-16 bg-luxury-black text-white rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ph ph-hand-heart text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-luxury-black mb-4">Craftsmanship</h3>
+                    <p class="text-sm text-gray-600 font-light">
+                        Our garments are crafted by skilled artisans with decades of experience, preserving traditional techniques while embracing modern innovation.
+                    </p>
+                </div>
+
+                <!-- Value 3 -->
+                <div class="bg-white p-8 text-center fade-in">
+                    <div class="w-16 h-16 bg-luxury-black text-white rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ph ph-leaf text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-luxury-black mb-4">Sustainability</h3>
+                    <p class="text-sm text-gray-600 font-light">
+                        We are committed to ethical sourcing, responsible production, and minimizing our environmental impact for future generations.
+                    </p>
+                </div>
+
+                <!-- Value 4 -->
+                <div class="bg-white p-8 text-center fade-in">
+                    <div class="w-16 h-16 bg-luxury-black text-white rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ph ph-users text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-luxury-black mb-4">Community</h3>
+                    <p class="text-sm text-gray-600 font-light">
+                        We believe in giving back. Through various initiatives, we support local artisans, women's empowerment, and environmental causes.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CRAFTSMANSHIP SECTION -->
+    <section class="py-20 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Content -->
+                <div class="lg:order-1 fade-in">
+                    <span class="text-xs font-bold tracking-[0.2em] uppercase text-gray-400 mb-4 block">Craftsmanship</span>
+                    <h2 class="font-serif text-4xl md:text-5xl text-luxury-black mb-8 leading-tight">
+                        The Art of <br />
+                        <span class="italic">Creation</span>
+                    </h2>
+                    <div class="space-y-6 text-gray-600 font-light leading-relaxed">
+                        <p>
+                            Every MAISON garment begins as a sketch in our Parisian atelier. From there, it undergoes a meticulous process involving pattern making, fabric selection, cutting, sewing, and finishing.
+                        </p>
+                        <p>
+                            Our artisans use techniques passed down through generations, combined with modern technology to ensure precision. Each piece requires between 20 to 100 hours of skilled labor, depending on its complexity.
+                        </p>
+                        <p>
+                            We source our fabrics from the finest mills in Italy, France, and Japan. Our silk comes from Como, our cashmere from Scotland, and our leather from Tuscany — each chosen for its exceptional quality and characteristics.
+                        </p>
+                    </div>
+
+                    <!-- Craftsmanship Stats -->
+                    <div class="grid grid-cols-3 gap-8 mt-12 pt-12 border-t border-gray-200">
+                        <div>
+                            <p class="font-serif text-4xl text-luxury-black stat-number">100+</p>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest mt-2">Skilled Artisans</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-4xl text-luxury-black stat-number">40</p>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest mt-2">Years of Heritage</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-4xl text-luxury-black stat-number">20-100</p>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest mt-2">Hours Per Garment</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Images Grid -->
+                <div class="lg:order-2 grid grid-cols-2 gap-4 fade-in">
+                    <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=1000&auto=format&fit=crop" 
+                         alt="Craftsmanship" 
+                         class="aspect-square object-cover">
+                    <img src="https://images.unsplash.com/photo-1550614000-4b9519e02a48?q=80&w=1000&auto=format&fit=crop" 
+                         alt="Craftsmanship" 
+                         class="aspect-square object-cover">
+                    <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1000&auto=format&fit=crop" 
+                         alt="Craftsmanship" 
+                         class="aspect-square object-cover">
+                    <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=1000&auto=format&fit=crop" 
+                         alt="Craftsmanship" 
+                         class="aspect-square object-cover">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE SECTION -->
+    <section class="py-20 md:py-32 bg-luxury-black text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-xs font-bold tracking-[0.2em] uppercase text-gray-400 mb-4 block">Our Journey</span>
+                <h2 class="font-serif text-4xl md:text-5xl mb-6">Milestones</h2>
+                <p class="font-sans text-gray-400 max-w-2xl mx-auto font-light">
+                    Four decades of innovation, growth, and unwavering commitment to excellence.
+                </p>
+            </div>
+
+            <div class="space-y-8 fade-in">
+                
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item">
+                    <span class="text-sm font-bold tracking-widest uppercase text-gold-accent">1985</span>
+                    <h3 class="font-serif text-2xl mt-2 mb-3">The Beginning</h3>
+                    <p class="text-gray-400 font-light">
+                        Isabelle Moreau opens the first MAISON atelier in Paris, creating custom pieces for a discerning clientele.
+                    </p>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item">
+                    <span class="text-sm font-bold tracking-widest uppercase text-gold-accent">1992</span>
+                    <h3 class="font-serif text-2xl mt-2 mb-3">First Boutique</h3>
+                    <p class="text-gray-400 font-light">
+                        MAISON opens its first flagship boutique on Avenue Montaigne, establishing its presence in the heart of Parisian luxury.
+                    </p>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="timeline-item">
+                    <span class="text-sm font-bold tracking-widest uppercase text-gold-accent">2000</span>
+                    <h3 class="font-serif text-2xl mt-2 mb-3">International Expansion</h3>
+                    <p class="text-gray-400 font-light">
+                        MAISON expands to London and New York, bringing French elegance to global fashion capitals.
+                    </p>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="timeline-item">
+                    <span class="text-sm font-bold tracking-widest uppercase text-gold-accent">2010</span>
+                    <h3 class="font-serif text-2xl mt-2 mb-3">Digital Era</h3>
+                    <p class="text-gray-400 font-light">
+                        Launch of MAISON's e-commerce platform, making luxury accessible worldwide while maintaining exclusivity.
+                    </p>
+                </div>
+
+                <!-- Timeline Item 5 -->
+                <div class="timeline-item">
+                    <span class="text-sm font-bold tracking-widest uppercase text-gold-accent">2020</span>
+                    <h3 class="font-serif text-2xl mt-2 mb-3">Sustainability Initiative</h3>
+                    <p class="text-gray-400 font-light">
+                        MAISON commits to carbon-neutral operations and ethical sourcing, leading the luxury industry in sustainability.
+                    </p>
+                </div>
+
+                <!-- Timeline Item 6 -->
+                <div class="timeline-item">
+                    <span class="text-sm font-bold tracking-widest uppercase text-gold-accent">2024</span>
+                    <h3 class="font-serif text-2xl mt-2 mb-3">A New Chapter</h3>
+                    <p class="text-gray-400 font-light">
+                        MAISON continues to innovate while honoring its heritage, with new collections, boutiques, and initiatives planned.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM SECTION -->
+    <section class="py-20 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-xs font-bold tracking-[0.2em] uppercase text-gray-400 mb-4 block">Leadership</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-luxury-black mb-6">Meet Our Team</h2>
+                <p class="font-sans text-gray-600 max-w-2xl mx-auto font-light">
+                    The visionaries and artisans behind every MAISON creation.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Team Member 1 -->
+                <div class="team-card fade-in">
+                    <div class="aspect-[3/4] overflow-hidden mb-6">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600&auto=format&fit=crop" 
+                             alt="Isabelle Moreau" 
+                             class="team-image w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-serif text-xl text-luxury-black">Isabelle Moreau</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest mt-1">Founder & Creative Director</p>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="team-card fade-in">
+                    <div class="aspect-[3/4] overflow-hidden mb-6">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=600&auto=format&fit=crop" 
+                             alt="Jean-Pierre Laurent" 
+                             class="team-image w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-serif text-xl text-luxury-black">Jean-Pierre Laurent</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest mt-1">Chief Executive Officer</p>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="team-card fade-in">
+                    <div class="aspect-[3/4] overflow-hidden mb-6">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=600&auto=format&fit=crop" 
+                             alt="Marie Dubois" 
+                             class="team-image w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-serif text-xl text-luxury-black">Marie Dubois</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest mt-1">Head of Design</p>
+                </div>
+
+                <!-- Team Member 4 -->
+                <div class="team-card fade-in">
+                    <div class="aspect-[3/4] overflow-hidden mb-6">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=600&auto=format&fit=crop" 
+                             alt="Antoine Bernard" 
+                             class="team-image w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-serif text-xl text-luxury-black">Antoine Bernard</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest mt-1">Master Artisan</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SUSTAINABILITY SECTION -->
+    <section class="py-20 md:py-32 bg-luxury-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Images -->
+                <div class="grid grid-cols-2 gap-4 fade-in">
+                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=1000&auto=format&fit=crop" 
+                         alt="Sustainability" 
+                         class="aspect-square object-cover">
+                    <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=1000&auto=format&fit=crop" 
+                         alt="Sustainability" 
+                         class="aspect-square object-cover">
+                    <img src="https://images.unsplash.com/photo-1573166348417-62e30e9e79f2?q=80&w=1000&auto=format&fit=crop" 
+                         alt="Sustainability" 
+                         class="aspect-square object-cover">
+                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=1000&auto=format&fit=crop" 
+                         alt="Sustainability" 
+                         class="aspect-square object-cover">
+                </div>
+
+                <!-- Content -->
+                <div class="fade-in">
+                    <span class="text-xs font-bold tracking-[0.2em] uppercase text-gray-400 mb-4 block">Sustainability</span>
+                    <h2 class="font-serif text-4xl md:text-5xl text-luxury-black mb-8 leading-tight">
+                        Committed to a <br />
+                        <span class="italic">Better Future</span>
+                    </h2>
+                    <div class="space-y-6 text-gray-600 font-light leading-relaxed">
+                        <p>
+                            At MAISON, we believe luxury and sustainability are not mutually exclusive. We are committed to creating beautiful garments while respecting our planet and the people who make our products.
+                        </p>
+                        <p>
+                            Our sustainability initiatives include carbon-neutral shipping, ethically sourced materials, zero-waste pattern cutting, and partnerships with organizations that support environmental conservation and fair labor practices.
+                        </p>
+                    </div>
+
+                    <!-- Sustainability Commitments -->
+                    <div class="grid grid-cols-2 gap-6 mt-12">
+                        <div class="flex items-start space-x-4">
+                            <i class="ph ph-check-circle text-2xl text-luxury-black mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-luxury-black mb-1">Carbon Neutral</h4>
+                                <p class="text-sm text-gray-500 font-light">All shipments are carbon-offset</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <i class="ph ph-check-circle text-2xl text-luxury-black mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-luxury-black mb-1">Ethical Sourcing</h4>
+                                <p class="text-sm text-gray-500 font-light">Fair trade certified materials</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <i class="ph ph-check-circle text-2xl text-luxury-black mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-luxury-black mb-1">Recycled Packaging</h4>
+                                <p class="text-sm text-gray-500 font-light">100% recyclable materials</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <i class="ph ph-check-circle text-2xl text-luxury-black mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-luxury-black mb-1">Artisan Support</h4>
+                                <p class="text-sm text-gray-500 font-light">Fair wages and safe conditions</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#" class="inline-block mt-10 border-b border-luxury-black pb-1 text-xs font-bold tracking-widest uppercase hover:text-gray-600 hover:border-gray-600 transition-all">
+                        Learn More About Our Commitment
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PRESS SECTION -->
+    <section class="py-20 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-xs font-bold tracking-[0.2em] uppercase text-gray-400 mb-4 block">As Seen In</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-luxury-black mb-6">Press & Recognition</h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 fade-in">
+                <div class="flex items-center justify-center p-8 bg-luxury-gray">
+                    <span class="font-serif text-2xl text-gray-400">VOGUE</span>
+                </div>
+                <div class="flex items-center justify-center p-8 bg-luxury-gray">
+                    <span class="font-serif text-2xl text-gray-400">ELLE</span>
+                </div>
+                <div class="flex items-center justify-center p-8 bg-luxury-gray">
+                    <span class="font-serif text-2xl text-gray-400">HARPER'S</span>
+                </div>
+                <div class="flex items-center justify-center p-8 bg-luxury-gray">
+                    <span class="font-serif text-2xl text-gray-400">MARIE CLAIRE</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="py-20 md:py-32 bg-luxury-black text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in">
+            <h2 class="font-serif text-4xl md:text-5xl mb-6">Join the Maison Family</h2>
+            <p class="font-sans text-gray-400 font-light text-lg mb-10 max-w-2xl mx-auto">
+                Subscribe to receive exclusive access to new collections, private sales, and editorial content.
+            </p>
+            <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto mb-6">
+                <input type="email" placeholder="Your email address" 
+                       class="w-full bg-transparent border border-white/30 text-white px-6 py-4 focus:outline-none focus:border-white transition-colors placeholder-gray-500 font-sans text-sm tracking-wide">
+                <button type="submit" class="bg-white text-luxury-black px-8 py-4 text-xs font-bold tracking-widest uppercase hover:bg-gray-200 transition-colors whitespace-nowrap">
+                    Subscribe
+                </button>
+            </form>
+            <p class="text-[10px] text-gray-500 uppercase tracking-widest">
+                By subscribing, you agree to our Privacy Policy. Unsubscribe anytime.
+            </p>
+        </div>
+    </section>
+
+    <!-- STORE LOCATIONS -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-xs font-bold tracking-[0.2em] uppercase text-gray-400 mb-4 block">Our Boutiques</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-luxury-black mb-6">Visit Us</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 fade-in">
+                
+                <!-- Paris -->
+                <div class="contact-card p-8 border border-gray-200 text-center">
+                    <div class="w-16 h-16 bg-luxury-black text-white rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ph ph-storefront text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-luxury-black mb-3">Paris Flagship</h3>
+                    <p class="text-sm text-gray-600 mb-2">123 Avenue Montaigne</p>
+                    <p class="text-sm text-gray-600 mb-2">75008 Paris, France</p>
+                    <p class="text-sm text-gray-600 mb-4">+33 1 23 45 67 89</p>
+                    <a href="contact.html" class="text-xs font-bold tracking-widest uppercase text-luxury-black hover:text-gray-600">
+                        Get Directions →
+                    </a>
+                </div>
+
+                <!-- London -->
+                <div class="contact-card p-8 border border-gray-200 text-center">
+                    <div class="w-16 h-16 bg-luxury-black text-white rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ph ph-storefront text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-luxury-black mb-3">London Store</h3>
+                    <p class="text-sm text-gray-600 mb-2">456 Bond Street</p>
+                    <p class="text-sm text-gray-600 mb-2">London W1S 1AB, UK</p>
+                    <p class="text-sm text-gray-600 mb-4">+44 20 1234 5678</p>
+                    <a href="contact.html" class="text-xs font-bold tracking-widest uppercase text-luxury-black hover:text-gray-600">
+                        Get Directions →
+                    </a>
+                </div>
+
+                <!-- New York -->
+                <div class="contact-card p-8 border border-gray-200 text-center">
+                    <div class="w-16 h-16 bg-luxury-black text-white rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ph ph-storefront text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-luxury-black mb-3">New York Store</h3>
+                    <p class="text-sm text-gray-600 mb-2">789 Fifth Avenue</p>
+                    <p class="text-sm text-gray-600 mb-2">New York, NY 10022, USA</p>
+                    <p class="text-sm text-gray-600 mb-4">+1 212 345 6789</p>
+                    <a href="contact.html" class="text-xs font-bold tracking-widest uppercase text-luxury-black hover:text-gray-600">
+                        Get Directions →
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-luxury-black text-white pt-20 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+                <div class="lg:col-span-1">
+                    <a href="#" class="font-serif text-2xl tracking-widest uppercase font-semibold mb-6 block">Maison</a>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">
+                        Redefining modern luxury through timeless design and exceptional craftsmanship.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph ph-instagram-logo text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph ph-facebook-logo text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph ph-pinterest-logo text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph ph-twitter-logo text-xl"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-6 text-gray-500">Shop</h4>
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">New Arrivals</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Clothing</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Shoes</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Accessories</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Sale</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-6 text-gray-500">Client Services</h4>
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Shipping & Returns</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Track Order</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-6 text-gray-500">The House</h4>
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">About Maison</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Sustainability</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Careers</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Press</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-6 text-gray-500">Contact</h4>
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li class="flex items-start space-x-3"><i class="ph ph-map-pin mt-1"></i><span>123 Avenue Montaigne,<br>Paris, France 75008</span></li>
+                        <li class="flex items-center space-x-3"><i class="ph ph-phone"></i><span>+33 1 23 45 67 89</span></li>
+                        <li class="flex items-center space-x-3"><i class="ph ph-envelope"></i><span>concierge@maison.com</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-gray-500 font-light">&copy; 2024 Maison Fashion House. All rights reserved.</p>
+                <div class="flex items-center space-x-4 text-gray-500">
+                    <i class="ph ph-credit-card text-xl"></i>
+                    <span class="text-xs font-light">Secure Payment</span>
+                </div>
+                <div class="flex space-x-6 text-xs text-gray-500 font-light">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Mobile Menu
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+            const body = document.body;
+
+            function openMenu() {
+                mobileMenu.classList.remove('-translate-x-full');
+                mobileMenuOverlay.classList.remove('hidden');
+                mobileMenu.classList.add('active');
+                body.style.overflow = 'hidden';
+            }
+
+            function closeMenu() {
+                mobileMenu.classList.add('-translate-x-full');
+                mobileMenuOverlay.classList.add('hidden');
+                mobileMenu.classList.remove('active');
+                body.style.overflow = '';
+            }
+
+            mobileMenuBtn.addEventListener('click', openMenu);
+            closeMenuBtn.addEventListener('click', closeMenu);
+            mobileMenuOverlay.addEventListener('click', closeMenu);
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && !mobileMenu.classList.contains('-translate-x-full')) {
+                    closeMenu();
+                }
+            });
+
+            const menuLinks = mobileMenu.querySelectorAll('a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+
+            // Fade In Animation on Scroll
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            fadeElements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>

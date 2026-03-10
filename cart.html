@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | MAISON Luxury Fashion</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        'luxury-black': '#1a1a1a',
+                        'luxury-gray': '#f4f4f4',
+                        'gold-accent': '#D4AF37',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fff; }
+        ::-webkit-scrollbar-thumb { background: #1a1a1a; }
+        
+        /* Mobile Menu Transition */
+        #mobile-menu {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .menu-item {
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.3s ease;
+        }
+        
+        #mobile-menu.active .menu-item {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        #mobile-menu.active .menu-item:nth-child(1) { transition-delay: 0.1s; }
+        #mobile-menu.active .menu-item:nth-child(2) { transition-delay: 0.15s; }
+        #mobile-menu.active .menu-item:nth-child(3) { transition-delay: 0.2s; }
+        #mobile-menu.active .menu-item:nth-child(4) { transition-delay: 0.25s; }
+        #mobile-menu.active .menu-item:nth-child(5) { transition-delay: 0.3s; }
+
+        /* Quantity Buttons */
+        .qty-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e5e5e5;
+            transition: all 0.2s;
+        }
+        
+        .qty-btn:hover {
+            border-color: #1a1a1a;
+            background-color: #1a1a1a;
+            color: white;
+        }
+
+        /* Free Shipping Progress Bar */
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+
+        /* Cart Item Remove Animation */
+        .cart-item {
+            transition: all 0.3s ease;
+        }
+        
+        .cart-item.removing {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        /* Promo Code Input */
+        .promo-input:focus {
+            border-color: #1a1a1a;
+            outline: none;
+        }
+
+        /* Checkout Button Hover */
+        .checkout-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .checkout-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .checkout-btn:hover::before {
+            left: 100%;
+        }
+    </style>
+</head>
+<body class="font-sans text-luxury-black antialiased bg-white">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-luxury-black hover:text-gray-600 p-2" aria-label="Open menu">
+                        <i class="ph ph-list text-2xl"></i>
+                    </button>
+                </div>
+                <div class="flex-shrink-0 flex items-center justify-center w-full md:w-auto absolute md:relative left-0 right-0 pointer-events-none md:pointer-events-auto">
+                    <a href="index.html" class="font-serif text-3xl tracking-widest uppercase font-semibold pointer-events-auto">Maison</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <div class="flex space-x-8 text-xs font-bold tracking-widest uppercase">
+                        <a href="index.html" class="hover:text-gray-500 transition-colors">Home</a>
+                        <a href="shop.html" class="hover:text-gray-500 transition-colors">Shop</a>
+                        <a href="#" class="hover:text-gray-500 transition-colors">Collections</a>
+                        <a href="#" class="hover:text-gray-500 transition-colors">Editorial</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <button class="text-luxury-black hover:text-gray-600">
+                        <i class="ph ph-magnifying-glass text-xl"></i>
+                    </button>
+                    <button class="text-luxury-black hover:text-gray-600 hidden sm:block">
+                        <i class="ph ph-user text-xl"></i>
+                    </button>
+                    <button class="text-luxury-black hover:text-gray-600 relative">
+                        <i class="ph ph-shopping-bag text-xl"></i>
+                        <span class="absolute -top-1 -right-2 bg-luxury-black text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">3</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden"></div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="fixed inset-y-0 left-0 w-80 bg-white z-50 transform -translate-x-full md:hidden flex flex-col">
+            <div class="flex justify-between items-center p-6 border-b border-gray-100">
+                <span class="font-serif text-2xl tracking-widest uppercase">Maison</span>
+                <button id="close-menu-btn" class="text-luxury-black hover:text-gray-600 p-2" aria-label="Close menu">
+                    <i class="ph ph-x text-2xl"></i>
+                </button>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto py-8">
+                <nav class="flex flex-col space-y-2 px-6">
+                    <a href="index.html" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Home</a>
+                    <a href="shop.html" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Shop</a>
+                    <a href="#" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Collections</a>
+                    <a href="#" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Editorial</a>
+                    <a href="#" class="menu-item font-serif text-2xl py-4 border-b border-gray-100 hover:italic hover:text-gray-600 transition-all">Account</a>
+                </nav>
+            </div>
+            
+            <div class="p-6 border-t border-gray-100">
+                <div class="flex items-center space-x-4 mb-4">
+                    <button class="text-luxury-black hover:text-gray-600 transition">
+                        <i class="ph ph-magnifying-glass text-xl"></i>
+                    </button>
+                    <button class="text-luxury-black hover:text-gray-600 transition">
+                        <i class="ph ph-user text-xl"></i>
+                    </button>
+                    <button class="text-luxury-black hover:text-gray-600 transition relative">
+                        <i class="ph ph-shopping-bag text-xl"></i>
+                        <span class="absolute -top-1 -right-2 bg-luxury-black text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">3</span>
+                    </button>
+                </div>
+                <p class="text-xs text-gray-400">© 2024 Maison Fashion House</p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <header class="pt-32 pb-12 bg-luxury-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <span class="text-xs font-bold tracking-[0.2em] uppercase text-gray-400 mb-3 block">Your Shopping Bag</span>
+                <h1 class="font-serif text-5xl md:text-6xl text-luxury-black mb-4">Cart</h1>
+                <p class="font-sans text-gray-500 max-w-2xl mx-auto font-light">
+                    Review your items and proceed to checkout when ready.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- FREE SHIPPING PROGRESS -->
+    <section class="py-8 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto">
+                <div class="flex justify-between items-center mb-3">
+                    <p class="text-sm font-light text-gray-600">
+                        <i class="ph ph-truck mr-2"></i>
+                        <span id="shipping-message">Add <span class="font-semibold text-luxury-black">$150.00</span> more for complimentary shipping</span>
+                    </p>
+                    <span class="text-xs font-bold tracking-widest uppercase text-gray-400">$300 threshold</span>
+                </div>
+                <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                    <div id="shipping-progress" class="progress-bar h-full bg-luxury-black rounded-full" style="width: 50%"></div>
+                </div>
+                <p class="text-xs text-gray-400 mt-2 text-center">Current cart total: <span class="font-semibold">$1,510.00</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CART MAIN SECTION -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                
+                <!-- CART ITEMS (Left - 2 columns) -->
+                <div class="lg:col-span-2">
+                    
+                    <!-- Cart Header -->
+                    <div class="hidden md:grid grid-cols-12 gap-4 pb-4 border-b border-gray-200 mb-8">
+                        <div class="col-span-6">
+                            <span class="text-xs font-bold tracking-widest uppercase text-gray-400">Product</span>
+                        </div>
+                        <div class="col-span-2 text-center">
+                            <span class="text-xs font-bold tracking-widest uppercase text-gray-400">Quantity</span>
+                        </div>
+                        <div class="col-span-2 text-right">
+                            <span class="text-xs font-bold tracking-widest uppercase text-gray-400">Total</span>
+                        </div>
+                        <div class="col-span-2"></div>
+                    </div>
+
+                    <!-- Cart Item 1 -->
+                    <div class="cart-item grid grid-cols-1 md:grid-cols-12 gap-4 py-6 border-b border-gray-200 items-center">
+                        <!-- Product Info -->
+                        <div class="col-span-6 flex items-center space-x-4">
+                            <div class="w-24 h-32 overflow-hidden bg-gray-100 flex-shrink-0">
+                                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=300&auto=format&fit=crop" 
+                                     alt="The Silk Blouse" 
+                                     class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Studio</p>
+                                <h3 class="font-serif text-lg text-luxury-black mb-1">The Silk Blouse</h3>
+                                <p class="text-sm text-gray-500">Color: Ivory White | Size: S</p>
+                                <p class="text-sm font-medium text-luxury-black md:hidden mt-2">$450.00</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Quantity -->
+                        <div class="col-span-2 flex justify-center">
+                            <div class="flex items-center space-x-0">
+                                <button class="qty-btn" onclick="updateQuantity(this, -1)">-</button>
+                                <input type="text" value="1" class="w-12 h-9 text-center border-t border-b border-gray-300 focus:outline-none text-sm" readonly>
+                                <button class="qty-btn" onclick="updateQuantity(this, 1)">+</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Total -->
+                        <div class="col-span-2 text-right">
+                            <p class="text-sm font-medium text-luxury-black">$450.00</p>
+                        </div>
+                        
+                        <!-- Remove -->
+                        <div class="col-span-2 flex justify-end">
+                            <button onclick="removeItem(this)" class="text-gray-400 hover:text-red-600 transition-colors p-2" aria-label="Remove item">
+                                <i class="ph ph-trash text-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Cart Item 2 -->
+                    <div class="cart-item grid grid-cols-1 md:grid-cols-12 gap-4 py-6 border-b border-gray-200 items-center">
+                        <div class="col-span-6 flex items-center space-x-4">
+                            <div class="w-24 h-32 overflow-hidden bg-gray-100 flex-shrink-0">
+                                <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=300&auto=format&fit=crop" 
+                                     alt="The Classic Tote" 
+                                     class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Accessories</p>
+                                <h3 class="font-serif text-lg text-luxury-black mb-1">The Classic Tote</h3>
+                                <p class="text-sm text-gray-500">Color: Black | Size: One Size</p>
+                                <p class="text-sm font-medium text-luxury-black md:hidden mt-2">$650.00</p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-span-2 flex justify-center">
+                            <div class="flex items-center space-x-0">
+                                <button class="qty-btn" onclick="updateQuantity(this, -1)">-</button>
+                                <input type="text" value="1" class="w-12 h-9 text-center border-t border-b border-gray-300 focus:outline-none text-sm" readonly>
+                                <button class="qty-btn" onclick="updateQuantity(this, 1)">+</button>
+                            </div>
+                        </div>
+                        
+                        <div class="col-span-2 text-right">
+                            <p class="text-sm font-medium text-luxury-black">$650.00</p>
+                        </div>
+                        
+                        <div class="col-span-2 flex justify-end">
+                            <button onclick="removeItem(this)" class="text-gray-400 hover:text-red-600 transition-colors p-2" aria-label="Remove item">
+                                <i class="ph ph-trash text-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Cart Item 3 -->
+                    <div class="cart-item grid grid-cols-1 md:grid-cols-12 gap-4 py-6 border-b border-gray-200 items-center">
+                        <div class="col-span-6 flex items-center space-x-4">
+                            <div class="w-24 h-32 overflow-hidden bg-gray-100 flex-shrink-0">
+                                <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=300&auto=format&fit=crop" 
+                                     alt="Pointed Toe Pumps" 
+                                     class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Footwear</p>
+                                <h3 class="font-serif text-lg text-luxury-black mb-1">Pointed Toe Pumps</h3>
+                                <p class="text-sm text-gray-500">Color: Black | Size: 38</p>
+                                <p class="text-sm font-medium text-luxury-black md:hidden mt-2">$410.00</p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-span-2 flex justify-center">
+                            <div class="flex items-center space-x-0">
+                                <button class="qty-btn" onclick="updateQuantity(this, -1)">-</button>
+                                <input type="text" value="1" class="w-12 h-9 text-center border-t border-b border-gray-300 focus:outline-none text-sm" readonly>
+                                <button class="qty-btn" onclick="updateQuantity(this, 1)">+</button>
+                            </div>
+                        </div>
+                        
+                        <div class="col-span-2 text-right">
+                            <p class="text-sm font-medium text-luxury-black">$410.00</p>
+                        </div>
+                        
+                        <div class="col-span-2 flex justify-end">
+                            <button onclick="removeItem(this)" class="text-gray-400 hover:text-red-600 transition-colors p-2" aria-label="Remove item">
+                                <i class="ph ph-trash text-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Continue Shopping -->
+                    <div class="mt-8">
+                        <a href="shop.html" class="inline-flex items-center text-sm font-bold tracking-widest uppercase text-gray-500 hover:text-luxury-black transition-colors">
+                            <i class="ph ph-arrow-left mr-2"></i>
+                            Continue Shopping
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- ORDER SUMMARY (Right - 1 column) -->
+                <div class="lg:col-span-1">
+                    <div class="bg-luxury-gray p-8 sticky top-28">
+                        <h2 class="font-serif text-2xl mb-6">Order Summary</h2>
+                        
+                        <!-- Subtotal -->
+                        <div class="flex justify-between items-center py-3 border-b border-gray-300">
+                            <span class="text-sm text-gray-600">Subtotal</span>
+                            <span class="text-sm font-semibold">$1,510.00</span>
+                        </div>
+                        
+                        <!-- Shipping -->
+                        <div class="flex justify-between items-center py-3 border-b border-gray-300">
+                            <span class="text-sm text-gray-600">Shipping</span>
+                            <span class="text-sm font-semibold text-green-600">FREE</span>
+                        </div>
+                        
+                        <!-- Tax -->
+                        <div class="flex justify-between items-center py-3 border-b border-gray-300">
+                            <span class="text-sm text-gray-600">Estimated Tax</span>
+                            <span class="text-sm font-semibold">$120.80</span>
+                        </div>
+                        
+                        <!-- Discount -->
+                        <div class="flex justify-between items-center py-3 border-b border-gray-300">
+                            <span class="text-sm text-gray-600">Discount</span>
+                            <span class="text-sm font-semibold text-green-600">-$0.00</span>
+                        </div>
+                        
+                        <!-- Total -->
+                        <div class="flex justify-between items-center py-4">
+                            <span class="text-base font-bold tracking-widest uppercase">Total</span>
+                            <span class="text-xl font-serif font-semibold">$1,630.80</span>
+                        </div>
+
+                        <!-- Promo Code -->
+                        <div class="mt-6 mb-6">
+                            <label class="text-xs font-bold tracking-widest uppercase text-gray-500 block mb-2">Promo Code</label>
+                            <div class="flex space-x-2">
+                                <input type="text" placeholder="Enter code" class="promo-input flex-1 border border-gray-300 px-4 py-3 text-sm focus:border-luxury-black transition-colors">
+                                <button class="bg-luxury-black text-white px-6 py-3 text-xs font-bold tracking-widest uppercase hover:bg-gray-800 transition-colors">
+                                    Apply
+                                </button>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-2">Free shipping on orders over $300</p>
+                        </div>
+
+                        <!-- Checkout Button -->
+                        <button class="checkout-btn w-full bg-luxury-black text-white py-4 text-xs font-bold tracking-widest uppercase hover:bg-gray-800 transition-colors mb-4">
+                            Proceed to Checkout
+                        </button>
+
+                        <!-- Trust Badges -->
+                        <div class="flex items-center justify-center space-x-4 text-gray-400 text-xs">
+                            <div class="flex items-center space-x-1">
+                                <i class="ph ph-lock-key"></i>
+                                <span>Secure</span>
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                <i class="ph ph-credit-card"></i>
+                                <span>Encrypted</span>
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                <i class="ph ph-shield-check"></i>
+                                <span>Protected</span>
+                            </div>
+                        </div>
+
+                        <!-- Payment Methods -->
+                        <div class="mt-6 pt-6 border-t border-gray-300">
+                            <p class="text-xs text-gray-500 uppercase tracking-widest mb-3 text-center">We Accept</p>
+                            <div class="flex justify-center items-center space-x-3 text-2xl text-gray-400">
+                                <i class="ph ph-credit-card"></i>
+                                <i class="ph ph-paypal-logo"></i>
+                                <i class="ph ph-apple-logo"></i>
+                                <i class="ph ph-google-logo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- YOU MAY ALSO LIKE -->
+    <section class="py-20 bg-luxury-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold tracking-[0.2em] uppercase text-gray-400 mb-3 block">Complete Your Look</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-luxury-black">You May Also Like</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Product 1 -->
+                <div class="group cursor-pointer">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-white mb-4">
+                        <img src="https://images.unsplash.com/photo-1551488852-080175d27593?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Related Item" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <button class="absolute bottom-0 left-0 w-full bg-luxury-black text-white text-xs font-bold uppercase tracking-widest py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            Add to Bag
+                        </button>
+                    </div>
+                    <div>
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Studio</p>
+                        <h3 class="font-serif text-lg text-luxury-black mb-1">High-Waisted Trousers</h3>
+                        <p class="text-sm font-medium text-luxury-black">$520.00</p>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="group cursor-pointer">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-white mb-4">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Related Item" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <button class="absolute bottom-0 left-0 w-full bg-luxury-black text-white text-xs font-bold uppercase tracking-widest py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            Add to Bag
+                        </button>
+                    </div>
+                    <div>
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Knitwear</p>
+                        <h3 class="font-serif text-lg text-luxury-black mb-1">Cashmere Cardigan</h3>
+                        <p class="text-sm font-medium text-luxury-black">$580.00</p>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="group cursor-pointer">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-white mb-4">
+                        <span class="absolute top-3 left-3 bg-luxury-black text-white px-2 py-1 text-[10px] font-bold tracking-widest uppercase">New</span>
+                        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Related Item" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <button class="absolute bottom-0 left-0 w-full bg-luxury-black text-white text-xs font-bold uppercase tracking-widest py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            Add to Bag
+                        </button>
+                    </div>
+                    <div>
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Jewelry</p>
+                        <h3 class="font-serif text-lg text-luxury-black mb-1">Gold Chain Necklace</h3>
+                        <p class="text-sm font-medium text-luxury-black">$1,450.00</p>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="group cursor-pointer">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-white mb-4">
+                        <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Related Item" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <button class="absolute bottom-0 left-0 w-full bg-luxury-black text-white text-xs font-bold uppercase tracking-widest py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            Add to Bag
+                        </button>
+                    </div>
+                    <div>
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Maison Tailoring</p>
+                        <h3 class="font-serif text-lg text-luxury-black mb-1">Linen Blazer</h3>
+                        <p class="text-sm font-medium text-luxury-black">$700.00</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST & BENEFITS -->
+    <section class="py-16 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <i class="ph ph-truck text-4xl text-luxury-black mb-4"></i>
+                    <h3 class="font-serif text-lg mb-2">Free Shipping</h3>
+                    <p class="text-sm text-gray-500 font-light">On orders over $300</p>
+                </div>
+                <div class="text-center">
+                    <i class="ph ph-arrow-return text-4xl text-luxury-black mb-4"></i>
+                    <h3 class="font-serif text-lg mb-2">Easy Returns</h3>
+                    <p class="text-sm text-gray-500 font-light">30-day return policy</p>
+                </div>
+                <div class="text-center">
+                    <i class="ph ph-shield-check text-4xl text-luxury-black mb-4"></i>
+                    <h3 class="font-serif text-lg mb-2">Secure Payment</h3>
+                    <p class="text-sm text-gray-500 font-light">100% secure checkout</p>
+                </div>
+                <div class="text-center">
+                    <i class="ph ph-headset text-4xl text-luxury-black mb-4"></i>
+                    <h3 class="font-serif text-lg mb-2">Customer Support</h3>
+                    <p class="text-sm text-gray-500 font-light">24/7 dedicated support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="py-24 bg-luxury-black text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="mb-6 flex justify-center">
+                <i class="ph ph-envelope-simple text-4xl text-white/80"></i>
+            </div>
+            <h2 class="font-serif text-4xl md:text-5xl mb-4">Join the Inner Circle</h2>
+            <p class="font-sans text-gray-400 font-light text-lg mb-10 max-w-xl mx-auto">
+                Be the first to access new collections, private sales, and editorial content.
+                <span class="text-white/60 italic">Complimentary shipping on your first order.</span>
+            </p>
+            <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto mb-6">
+                <input type="email" placeholder="Your email address" 
+                       class="w-full bg-transparent border border-white/30 text-white px-6 py-4 focus:outline-none focus:border-white transition-colors placeholder-gray-500 font-sans text-sm tracking-wide">
+                <button type="submit" class="bg-white text-luxury-black px-8 py-4 text-xs font-bold tracking-widest uppercase hover:bg-gray-200 transition-colors whitespace-nowrap">
+                    Subscribe
+                </button>
+            </form>
+            <p class="text-[10px] text-gray-500 uppercase tracking-widest">
+                By subscribing, you agree to our Privacy Policy. Unsubscribe anytime.
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-luxury-black text-white pt-20 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+                <div class="lg:col-span-1">
+                    <a href="#" class="font-serif text-2xl tracking-widest uppercase font-semibold mb-6 block">Maison</a>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">
+                        Redefining modern luxury through timeless design and exceptional craftsmanship.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph ph-instagram-logo text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph ph-facebook-logo text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph ph-pinterest-logo text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph ph-twitter-logo text-xl"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-6 text-gray-500">Shop</h4>
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">New Arrivals</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Clothing</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Shoes</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Accessories</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Sale</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-6 text-gray-500">Client Services</h4>
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Shipping & Returns</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Track Order</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-6 text-gray-500">The House</h4>
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">About Maison</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Sustainability</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Careers</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline decoration-white/30 underline-offset-4 transition-all">Press</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-6 text-gray-500">Contact</h4>
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li class="flex items-start space-x-3"><i class="ph ph-map-pin mt-1"></i><span>123 Avenue Montaigne,<br>Paris, France 75008</span></li>
+                        <li class="flex items-center space-x-3"><i class="ph ph-phone"></i><span>+33 1 23 45 67 89</span></li>
+                        <li class="flex items-center space-x-3"><i class="ph ph-envelope"></i><span>concierge@maison.com</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-gray-500 font-light">&copy; 2024 Maison Fashion House. All rights reserved.</p>
+                <div class="flex items-center space-x-4 text-gray-500">
+                    <i class="ph ph-credit-card text-xl"></i>
+                    <span class="text-xs font-light">Secure Payment</span>
+                </div>
+                <div class="flex space-x-6 text-xs text-gray-500 font-light">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Mobile Menu
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+            const body = document.body;
+
+            function openMenu() {
+                mobileMenu.classList.remove('-translate-x-full');
+                mobileMenuOverlay.classList.remove('hidden');
+                mobileMenu.classList.add('active');
+                body.style.overflow = 'hidden';
+            }
+
+            function closeMenu() {
+                mobileMenu.classList.add('-translate-x-full');
+                mobileMenuOverlay.classList.add('hidden');
+                mobileMenu.classList.remove('active');
+                body.style.overflow = '';
+            }
+
+            mobileMenuBtn.addEventListener('click', openMenu);
+            closeMenuBtn.addEventListener('click', closeMenu);
+            mobileMenuOverlay.addEventListener('click', closeMenu);
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && !mobileMenu.classList.contains('-translate-x-full')) {
+                    closeMenu();
+                }
+            });
+
+            const menuLinks = mobileMenu.querySelectorAll('a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+        });
+
+        // Update Quantity
+        function updateQuantity(button, change) {
+            const input = button.parentElement.querySelector('input');
+            let value = parseInt(input.value);
+            value += change;
+            
+            if (value < 1) value = 1;
+            if (value > 10) value = 10;
+            
+            input.value = value;
+            
+            // Update total price for this item
+            const cartItem = button.closest('.cart-item');
+            const price = parseFloat(cartItem.querySelector('.col-span-2.text-right p').textContent.replace('$', ''));
+            const total = price * value;
+            cartItem.querySelector('.col-span-2.text-right p').textContent = '$' + total.toFixed(2);
+            
+            // Update shipping progress
+            updateShippingProgress();
+        }
+
+        // Remove Item
+        function removeItem(button) {
+            const cartItem = button.closest('.cart-item');
+            cartItem.classList.add('removing');
+            
+            setTimeout(() => {
+                cartItem.remove();
+                
+                // Check if cart is empty
+                const remainingItems = document.querySelectorAll('.cart-item');
+                if (remainingItems.length === 0) {
+                    showEmptyCart();
+                } else {
+                    updateShippingProgress();
+                }
+            }, 300);
+        }
+
+        // Update Shipping Progress
+        function updateShippingProgress() {
+            // This would normally calculate from actual cart data
+            const currentTotal = 1510; // Example value
+            const threshold = 300;
+            const percentage = Math.min((currentTotal / threshold) * 100, 100);
+            
+            document.getElementById('shipping-progress').style.width = percentage + '%';
+            
+            if (percentage >= 100) {
+                document.getElementById('shipping-message').innerHTML = '<i class="ph ph-check-circle mr-2 text-green-600"></i><span class="text-green-600 font-semibold">You\'ve unlocked complimentary shipping!</span>';
+            }
+        }
+
+        // Show Empty Cart State
+        function showEmptyCart() {
+            const cartSection = document.querySelector('.lg\\:col-span-2');
+            cartSection.innerHTML = `
+                <div class="text-center py-16">
+                    <i class="ph ph-shopping-bag text-6xl text-gray-300 mb-6"></i>
+                    <h3 class="font-serif text-2xl mb-4">Your cart is empty</h3>
+                    <p class="text-gray-500 font-light mb-8">Looks like you haven't added anything to your cart yet.</p>
+                    <a href="shop.html" class="inline-block bg-luxury-black text-white px-8 py-4 text-xs font-bold tracking-widest uppercase hover:bg-gray-800 transition-colors">
+                        Start Shopping
+                    </a>
+                </div>
+            `;
+        }
+
+        // Promo Code Apply
+        document.querySelector('button').addEventListener('click', function() {
+            if (this.textContent === 'Apply') {
+                const input = this.previousElementSibling;
+                if (input.value.trim()) {
+                    // Simulate promo code application
+                    this.textContent = 'Applied';
+                    this.classList.add('bg-green-600');
+                    input.disabled = true;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

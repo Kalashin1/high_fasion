@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | MAISON Luxury Fashion</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        'luxury-black': '#1a1a1a',
+                        'luxury-gray': '#f4f4f4',
+                        'gold-accent': '#D4AF37',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fff; }
+        ::-webkit-scrollbar-thumb { background: #1a1a1a; }
+        
+        /* Mobile Menu Transition */
+        #mobile-menu {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .menu-item {
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.3s ease;
+        }
+        
+        #mobile-menu.active .menu-item {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        #mobile-menu.active .menu-item:nth-child(1) { transition-delay: 0.1s; }
+        #mobile-menu.active .menu-item:nth-child(2) { transition-delay: 0.15s; }
+        #mobile-menu.active .menu-item:nth-child(3) { transition-delay: 0.2s; }
+        #mobile-menu.active .menu-item:nth-child(4) { transition-delay: 0.25s; }
+        #mobile-menu.active .menu-item:nth-child(5) { transition-delay: 0.3s; }
+
+        /* Form Input Styling */
+        .form-input {
+            width: 100%;
+            border: 1px solid #e5e5e5;
+            padding: 14px 16px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        
+        .form-input:focus {
+            border-color: #1a1a1a;
+            outline: none;
+            box-shadow: 0 0 0 1px #1a1a1a;
+        }
+        
+        .form-input.error {
+            border-color: #dc2626;
+        }
+
+        /* Password Strength Indicator */
+        .strength-bar {
+            height: 4px;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .strength-weak {
+            background-color: #dc2626;
+            width: 25%;
+        }
+        
+        .strength-fair {
+            background-color: #f59e0b;
+            width: 50%;
+        }
+        
+        .strength-good {
+            background-color: #10b981;
+            width: 75%;
+        }
+        
+        .strength-strong {
+            background-color: #059669;
+            width: 100%;
+        }
+
+        /* Social Login Buttons */
+        .social-btn {
+            transition: all 0.2s;
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Checkbox Styling */
+        .custom-checkbox {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        /* Error Message */
+        .error-message {
+            color: #dc2626;
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+        
+        .form-input.error + .error-message {
+            display: block;
+        }
+
+        /* Success Message */
+        .success-message {
+            background-color: #D1FAE5;
+            color: #059669;
+            padding: 12px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            display: none;
+        }
+
+        /* Loading State */
+        .loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* Password Requirements */
+        .password-requirement {
+            font-size: 12px;
+            color: #9ca3af;
+            transition: all 0.2s;
+        }
+        
+        .password-requirement.met {
+            color: #059669;
+        }
+        
+        .password-requirement.met i {
+            color: #059669;
+        }
+    </style>
+</head>
+<body class="font-sans text-luxury-black antialiased bg-white">
+
+    <!-- NAVIGATION (Simplified for Auth Pages) -->
+    <nav class="fixed w-full z-50 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="index.html" class="font-serif text-2xl tracking-widest uppercase font-semibold">
+                    Maison
+                </a>
+                <div class="flex items-center space-x-4">
+                    <span class="text-xs text-gray-500 hidden sm:inline">Already have an account?</span>
+                    <a href="login.html" class="text-xs font-bold tracking-widest uppercase text-luxury-black hover:text-gray-600">
+                        Sign In
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CREATE ACCOUNT SECTION -->
+    <section class="pt-24 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left: Branding & Benefits -->
+                <div class="hidden lg:block">
+                    <div class="max-w-lg">
+                        <h1 class="font-serif text-5xl md:text-6xl text-luxury-black mb-6 leading-tight">
+                            Join the <br />
+                            <span class="italic">Inner Circle</span>
+                        </h1>
+                        <p class="font-sans text-gray-600 text-lg leading-relaxed mb-8 font-light">
+                            Create your account to unlock exclusive benefits, early access to new collections, and personalized shopping experiences.
+                        </p>
+
+                        <!-- Benefits List -->
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-luxury-black text-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="ph ph-gift text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold mb-1">Exclusive Offers</h3>
+                                    <p class="text-sm text-gray-500 font-light">Members-only sales and early access to new collections</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-luxury-black text-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="ph ph-truck text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold mb-1">Free Shipping</h3>
+                                    <p class="text-sm text-gray-500 font-light">Complimentary shipping on all orders over $300</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-luxury-black text-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="ph ph-heart text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold mb-1">Wishlist & Saved Items</h3>
+                                    <p class="text-sm text-gray-500 font-light">Save your favorite pieces for later</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-luxury-black text-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="ph ph-clock-counter-clockwise text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold mb-1">Easy Returns</h3>
+                                    <p class="text-sm text-gray-500 font-light">Hassle-free 30-day return policy</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-luxury-black text-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="ph ph-star text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold mb-1">Birthday Rewards</h3>
+                                    <p class="text-sm text-gray-500 font-light">Special gifts and discounts on your birthday</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial -->
+                        <div class="mt-12 p-6 bg-luxury-gray border-l-4 border-luxury-black">
+                            <div class="flex items-center space-x-1 mb-3">
+                                <i class="ph ph-star text-luxury-black"></i>
+                                <i class="ph ph-star text-luxury-black"></i>
+                                <i class="ph ph-star text-luxury-black"></i>
+                                <i class="ph ph-star text-luxury-black"></i>
+                                <i class="ph ph-star text-luxury-black"></i>
+                            </div>
+                            <p class="font-serif text-lg italic mb-3">"The best luxury shopping experience I've ever had. The attention to detail is exceptional."</p>
+                            <p class="text-sm text-gray-500">— Victoria S., Paris</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Registration Form -->
+                <div class="lg:col-span-1">
+                    <div class="max-w-md mx-auto lg:ml-auto">
+                        
+                        <!-- Page Title (Mobile) -->
+                        <div class="lg:hidden text-center mb-8">
+                            <h1 class="font-serif text-4xl text-luxury-black mb-2">Create Account</h1>
+                            <p class="text-gray-500 font-light">Join the Maison family today</p>
+                        </div>
+
+                        <!-- Success Message -->
+                        <div id="success-message" class="success-message mb-6">
+                            <i class="ph ph-check-circle mr-2"></i>
+                            Account created successfully! Redirecting...
+                        </div>
+
+                        <!-- Form -->
+                        <form id="register-form" class="space-y-6">
+                            
+                            <!-- Social Login -->
+                            <div class="space-y-3">
+                                <button type="button" class="social-btn w-full bg-white border border-gray-300 text-luxury-black py-4 flex items-center justify-center space-x-3 rounded hover:border-luxury-black transition-all">
+                                    <i class="ph ph-google-logo text-xl"></i>
+                                    <span class="text-sm font-semibold">Continue with Google</span>
+                                </button>
+                                <button type="button" class="social-btn w-full bg-black text-white py-4 flex items-center justify-center space-x-3 rounded hover:bg-gray-800 transition-all">
+                                    <i class="ph ph-apple-logo text-xl"></i>
+                                    <span class="text-sm font-semibold">Continue with Apple</span>
+                                </button>
+                                <button type="button" class="social-btn w-full bg-[#1877F2] text-white py-4 flex items-center justify-center space-x-3 rounded hover:bg-blue-700 transition-all">
+                                    <i class="ph ph-facebook-logo text-xl"></i>
+                                    <span class="text-sm font-semibold">Continue with Facebook</span>
+                                </button>
+                            </div>
+
+                            <!-- Divider -->
+                            <div class="relative my-8">
+                                <div class="absolute inset-0 flex items-center">
+                                    <div class="w-full border-t border-gray-300"></div>
+                                </div>
+                                <div class="relative flex justify-center text-sm">
+                                    <span class="px-4 bg-white text-gray-500">OR REGISTER WITH EMAIL</span>
+                                </div>
+                            </div>
+
+                            <!-- Full Name -->
+                            <div>
+                                <label for="fullname" class="text-xs font-bold tracking-widest uppercase text-gray-500 block mb-2">Full Name</label>
+                                <input type="text" id="fullname" class="form-input" placeholder="John Doe">
+                                <p class="error-message">Please enter your full name</p>
+                            </div>
+
+                            <!-- Email -->
+                            <div>
+                                <label for="email" class="text-xs font-bold tracking-widest uppercase text-gray-500 block mb-2">Email Address</label>
+                                <input type="email" id="email" class="form-input" placeholder="your@email.com">
+                                <p class="error-message">Please enter a valid email address</p>
+                            </div>
+
+                            <!-- Password -->
+                            <div>
+                                <label for="password" class="text-xs font-bold tracking-widest uppercase text-gray-500 block mb-2">Password</label>
+                                <div class="relative">
+                                    <input type="password" id="password" class="form-input pr-12" placeholder="Create a password">
+                                    <button type="button" onclick="togglePassword('password')" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-luxury-black">
+                                        <i class="ph ph-eye text-lg"></i>
+                                    </button>
+                                </div>
+                                
+                                <!-- Password Strength -->
+                                <div class="mt-3">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <div class="strength-bar flex-1 bg-gray-200">
+                                            <div id="strength-indicator" class="strength-bar"></div>
+                                        </div>
+                                        <span id="strength-text" class="text-xs font-semibold text-gray-500">Weak</span>
+                                    </div>
+                                    
+                                    <!-- Password Requirements -->
+                                    <div class="space-y-1 text-xs">
+                                        <p id="req-length" class="password-requirement">
+                                            <i class="ph ph-circle mr-1"></i>
+                                            At least 8 characters
+                                        </p>
+                                        <p id="req-number" class="password-requirement">
+                                            <i class="ph ph-circle mr-1"></i>
+                                            One number (0-9)
+                                        </p>
+                                        <p id="req-lowercase" class="password-requirement">
+                                            <i class="ph ph-circle mr-1"></i>
+                                            One lowercase letter
+                                        </p>
+                                        <p id="req-uppercase" class="password-requirement">
+                                            <i class="ph ph-circle mr-1"></i>
+                                            One uppercase letter
+                                        </p>
+                                        <p id="req-special" class="password-requirement">
+                                            <i class="ph ph-circle mr-1"></i>
+                                            One special character (!@#$%^&*)
+                                        </p>
+                                    </div>
+                                </div>
+                                <p class="error-message">Password does not meet requirements</p>
+                            </div>
+
+                            <!-- Confirm Password -->
+                            <div>
+                                <label for="confirm-password" class="text-xs font-bold tracking-widest uppercase text-gray-500 block mb-2">Confirm Password</label>
+                                <div class="relative">
+                                    <input type="password" id="confirm-password" class="form-input pr-12" placeholder="Confirm your password">
+                                    <button type="button" onclick="togglePassword('confirm-password')" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-luxury-black">
+                                        <i class="ph ph-eye text-lg"></i>
+                                    </button>
+                                </div>
+                                <p class="error-message">Passwords do not match</p>
+                            </div>
+
+                            <!-- Newsletter Opt-in -->
+                            <div class="flex items-start space-x-3">
+                                <input type="checkbox" id="newsletter" class="custom-checkbox mt-1" checked>
+                                <label for="newsletter" class="text-sm text-gray-600 font-light">
+                                    Subscribe to our newsletter for exclusive offers, early access to new collections, and style inspiration.
+                                </label>
+                            </div>
+
+                            <!-- Terms & Conditions -->
+                            <div class="flex items-start space-x-3">
+                                <input type="checkbox" id="terms" class="custom-checkbox mt-1">
+                                <label for="terms" class="text-sm text-gray-600 font-light">
+                                    I agree to the 
+                                    <a href="#" class="underline hover:text-luxury-black">Terms of Service</a> 
+                                    and 
+                                    <a href="#" class="underline hover:text-luxury-black">Privacy Policy</a>
+                                </label>
+                            </div>
+                            <p id="terms-error" class="error-message">You must accept the terms and conditions</p>
+
+                            <!-- Submit Button -->
+                            <button type="submit" id="submit-btn" class="w-full bg-luxury-black text-white py-4 text-xs font-bold tracking-widest uppercase hover:bg-gray-800 transition-colors">
+                                Create Account
+                            </button>
+
+                            <!-- Login Link -->
+                            <p class="text-center text-sm text-gray-500">
+                                Already have an account? 
+                                <a href="login.html" class="font-bold text-luxury-black hover:underline">Sign In</a>
+                            </p>
+
+                        </form>
+
+                        <!-- Trust Badges -->
+                        <div class="mt-8 pt-8 border-t border-gray-200">
+                            <div class="flex items-center justify-center space-x-6 text-gray-400">
+                                <div class="flex items-center space-x-2">
+                                    <i class="ph ph-lock-key text-lg"></i>
+                                    <span class="text-xs">Secure</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <i class="ph ph-shield-check text-lg"></i>
+                                    <span class="text-xs">Protected</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <i class="ph ph-credit-card text-lg"></i>
+                                    <span class="text-xs">Encrypted</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BRAND VALUES -->
+    <section class="py-16 bg-luxury-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <i class="ph ph-leaf text-3xl text-luxury-black mb-3"></i>
+                    <h3 class="text-sm font-semibold mb-1">Sustainable</h3>
+                    <p class="text-xs text-gray-500">Ethically sourced materials</p>
+                </div>
+                <div class="text-center">
+                    <i class="ph ph-hand-heart text-3xl text-luxury-black mb-3"></i>
+                    <h3 class="text-sm font-semibold mb-1">Artisan Crafted</h3>
+                    <p class="text-xs text-gray-500">Made by skilled artisans</p>
+                </div>
+                <div class="text-center">
+                    <i class="ph ph-globe text-3xl text-luxury-black mb-3"></i>
+                    <h3 class="text-sm font-semibold mb-1">Worldwide Shipping</h3>
+                    <p class="text-xs text-gray-500">Delivery to 50+ countries</p>
+                </div>
+                <div class="text-center">
+                    <i class="ph ph-headset text-3xl text-luxury-black mb-3"></i>
+                    <h3 class="text-sm font-semibold mb-1">24/7 Support</h3>
+                    <p class="text-xs text-gray-500">Dedicated customer care</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (Simplified) -->
+    <footer class="bg-luxury-black text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <a href="#" class="font-serif text-xl tracking-widest uppercase font-semibold mb-4 block">Maison</a>
+                    <p class="text-gray-400 text-sm font-light">
+                        Redefining modern luxury through timeless design.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-4 text-gray-500">Help</h4>
+                    <ul class="space-y-2 text-sm font-light text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Shipping</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Returns</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-4 text-gray-500">Legal</h4>
+                    <ul class="space-y-2 text-sm font-light text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-widest uppercase mb-4 text-gray-500">Contact</h4>
+                    <ul class="space-y-2 text-sm font-light text-gray-300">
+                        <li>concierge@maison.com</li>
+                        <li>+33 1 23 45 67 89</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-gray-500 font-light">&copy; 2024 Maison Fashion House. All rights reserved.</p>
+                <div class="flex items-center space-x-4 text-gray-500 text-xl">
+                    <i class="ph ph-credit-card"></i>
+                    <i class="ph ph-paypal-logo"></i>
+                    <i class="ph ph-apple-logo"></i>
+                    <i class="ph ph-google-logo"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Mobile Menu (if needed)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Form Validation
+            const form = document.getElementById('register-form');
+            const fullnameInput = document.getElementById('fullname');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirm-password');
+            const termsCheckbox = document.getElementById('terms');
+            const submitBtn = document.getElementById('submit-btn');
+            const successMessage = document.getElementById('success-message');
+
+            // Password Requirements
+            const reqLength = document.getElementById('req-length');
+            const reqNumber = document.getElementById('req-number');
+            const reqLowercase = document.getElementById('req-lowercase');
+            const reqUppercase = document.getElementById('req-uppercase');
+            const reqSpecial = document.getElementById('req-special');
+            const strengthIndicator = document.getElementById('strength-indicator');
+            const strengthText = document.getElementById('strength-text');
+
+            // Toggle Password Visibility
+            function togglePassword(inputId) {
+                const input = document.getElementById(inputId);
+                const button = input.nextElementSibling.querySelector('i');
+                
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    button.classList.remove('ph-eye');
+                    button.classList.add('ph-eye-slash');
+                } else {
+                    input.type = 'password';
+                    button.classList.remove('ph-eye-slash');
+                    button.classList.add('ph-eye');
+                }
+            }
+
+            // Check Password Strength
+            function checkPasswordStrength(password) {
+                let strength = 0;
+                let requirements = {
+                    length: password.length >= 8,
+                    number: /\d/.test(password),
+                    lowercase: /[a-z]/.test(password),
+                    uppercase: /[A-Z]/.test(password),
+                    special: /[!@#$%^&*(),.?":{}|<>]/.test(password)
+                };
+
+                // Update requirement indicators
+                updateRequirement(reqLength, requirements.length);
+                updateRequirement(reqNumber, requirements.number);
+                updateRequirement(reqLowercase, requirements.lowercase);
+                updateRequirement(reqUppercase, requirements.uppercase);
+                updateRequirement(reqSpecial, requirements.special);
+
+                // Calculate strength
+                strength = Object.values(requirements).filter(Boolean).length;
+
+                // Update strength indicator
+                strengthIndicator.className = 'strength-bar';
+                if (strength <= 2) {
+                    strengthIndicator.classList.add('strength-weak');
+                    strengthText.textContent = 'Weak';
+                    strengthText.className = 'text-xs font-semibold text-red-600';
+                } else if (strength === 3) {
+                    strengthIndicator.classList.add('strength-fair');
+                    strengthText.textContent = 'Fair';
+                    strengthText.className = 'text-xs font-semibold text-yellow-600';
+                } else if (strength === 4) {
+                    strengthIndicator.classList.add('strength-good');
+                    strengthText.textContent = 'Good';
+                    strengthText.className = 'text-xs font-semibold text-green-600';
+                } else {
+                    strengthIndicator.classList.add('strength-strong');
+                    strengthText.textContent = 'Strong';
+                    strengthText.className = 'text-xs font-semibold text-green-600';
+                }
+
+                return strength === 5;
+            }
+
+            // Update Requirement Indicator
+            function updateRequirement(element, met) {
+                const icon = element.querySelector('i');
+                if (met) {
+                    element.classList.add('met');
+                    icon.classList.remove('ph-circle');
+                    icon.classList.add('ph-check-circle');
+                } else {
+                    element.classList.remove('met');
+                    icon.classList.remove('ph-check-circle');
+                    icon.classList.add('ph-circle');
+                }
+            }
+
+            // Validate Email
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+
+            // Validate Individual Field
+            function validateField(input, condition) {
+                if (condition) {
+                    input.classList.remove('error');
+                    return true;
+                } else {
+                    input.classList.add('error');
+                    return false;
+                }
+            }
+
+            // Real-time Validation
+            fullnameInput.addEventListener('blur', function() {
+                validateField(this, this.value.trim().length > 0);
+            });
+
+            emailInput.addEventListener('blur', function() {
+                validateField(this, validateEmail(this.value));
+            });
+
+            passwordInput.addEventListener('input', function() {
+                checkPasswordStrength(this.value);
+                validateField(this, checkPasswordStrength(this.value));
+                
+                // Also validate confirm password if it has a value
+                if (confirmPasswordInput.value) {
+                    validateField(confirmPasswordInput, this.value === confirmPasswordInput.value);
+                }
+            });
+
+            confirmPasswordInput.addEventListener('input', function() {
+                validateField(this, this.value === passwordInput.value);
+            });
+
+            termsCheckbox.addEventListener('change', function() {
+                const error = document.getElementById('terms-error');
+                if (!this.checked) {
+                    error.style.display = 'block';
+                } else {
+                    error.style.display = 'none';
+                }
+            });
+
+            // Form Submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                let isValid = true;
+
+                // Validate all fields
+                if (!validateField(fullnameInput, fullnameInput.value.trim().length > 0)) {
+                    isValid = false;
+                }
+
+                if (!validateField(emailInput, validateEmail(emailInput.value))) {
+                    isValid = false;
+                }
+
+                const passwordValid = checkPasswordStrength(passwordInput.value);
+                if (!validateField(passwordInput, passwordValid)) {
+                    isValid = false;
+                }
+
+                if (!validateField(confirmPasswordInput, confirmPasswordInput.value === passwordInput.value)) {
+                    isValid = false;
+                }
+
+                if (!termsCheckbox.checked) {
+                    document.getElementById('terms-error').style.display = 'block';
+                    isValid = false;
+                }
+
+                if (isValid) {
+                    // Show loading state
+                    submitBtn.classList.add('loading');
+                    submitBtn.innerHTML = '<i class="ph ph-spinner animate-spin mr-2"></i> Creating Account...';
+
+                    // Simulate API call
+                    setTimeout(() => {
+                        // Show success message
+                        successMessage.style.display = 'block';
+                        
+                        // Scroll to success message
+                        successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                        // Redirect to account page (simulated)
+                        setTimeout(() => {
+                            window.location.href = 'account.html';
+                        }, 2000);
+                    }, 2000);
+                } else {
+                    // Scroll to first error
+                    const firstError = document.querySelector('.form-input.error');
+                    if (firstError) {
+                        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            });
+
+            // Make togglePassword available globally
+            window.togglePassword = togglePassword;
+        });
+    </script>
+</body>
+</html>
